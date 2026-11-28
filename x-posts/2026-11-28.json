@@ -1,0 +1,28 @@
+{
+  "zh": "不必与每一阵风相争。门关好，窗留一寸；让心安静，也让纷扰自行经过。",
+  "en": "You needn’t contest every passing wind. Close the door, leave a window ajar, and let the noise pass by.",
+  "tags": [
+    "福尘FORÊ",
+    "东方箴言",
+    "慢下来"
+  ],
+  "reply_hooks": [
+    "你最近在练习放下什么？",
+    "怎样的片刻最能让你慢下来？"
+  ],
+  "pillar": "quiet-philosophy",
+  "card": "上清荡邪",
+  "length_en": 103,
+  "date": "2026-11-28",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b0afc1f4922b25e3fc7d77a",
+        "dueAt": "2026-11-28T22:57:00.000Z"
+      }
+    }
+  }
+}
