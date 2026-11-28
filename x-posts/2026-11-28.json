@@ -1,18 +1,18 @@
 {
-  "zh": "不必与每一阵风相争。门关好，窗留一寸；让心安静，也让纷扰自行经过。",
-  "en": "You needn’t contest every passing wind. Close the door, leave a window ajar, and let the noise pass by.",
+  "zh": "大吉大利 —— 固定版里选了大吉大利，是因为每天出门前那一秒最有用。这一张印在玄关那面小镜子的右…\nhttps://forerui.com/?src=x",
+  "en": "Great Fortune and Prosperity.\n\nIn the fixed edition, this was chosen because the second before leaving home is most useful. This seal, at the bottom-right of the small entry mirror.\n\nhttps://forerui.com/?src=x",
   "tags": [
     "福尘FORÊ",
-    "东方箴言",
-    "慢下来"
+    "手绘符文",
+    "东方美学"
   ],
   "reply_hooks": [
-    "你最近在练习放下什么？",
-    "怎样的片刻最能让你慢下来？"
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
   ],
-  "pillar": "quiet-philosophy",
-  "card": "上清荡邪",
-  "length_en": 103,
+  "pillar": "behind-the-scenes",
+  "card": "大吉大利",
+  "length_en": 209,
   "date": "2026-11-28",
   "buffer": {
     "ok": true,
@@ -20,8 +20,8 @@
     "org": "6aab81526fa316fb6e3da4fa",
     "result": {
       "post": {
-        "id": "6b0afc1f4922b25e3fc7d77a",
-        "dueAt": "2026-11-28T22:57:00.000Z"
+        "id": "6b0b50b85e276ead9fd9cba6",
+        "dueAt": "2026-11-28T23:42:00.000Z"
       }
     }
   }
