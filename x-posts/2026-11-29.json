@@ -1,0 +1,28 @@
+{
+  "zh": "紫微星耀 —— 你努力很久了。加班、复盘、忍住没发的脾气，忍住没说出口的话。但你发现，方向这种东…\nhttps://forerui.com/?src=x",
+  "en": "The Purple Star Shines.\n\nYou have been working hard for a long time. The overtime, the review, the thing you did not say. Direction, you realize, is not solved by trying harde\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "福尘FORÊ",
+    "手绘符文",
+    "东方美学"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "use-case",
+  "card": "紫微星耀",
+  "length_en": 203,
+  "date": "2026-11-29",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b0c4e8629c771e720b8c75b",
+        "dueAt": "2026-11-29T22:16:00.000Z"
+      }
+    }
+  }
+}
