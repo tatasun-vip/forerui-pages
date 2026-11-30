@@ -1,0 +1,28 @@
+{
+  "zh": "天赐良缘 —— 天赐良缘，这四个字是给还没遇到那个人的。良缘不是天上掉下来的，是你在等的时候把自…\nhttps://forerui.com/?src=x",
+  "en": "Heaven-Sent Good Fortune.\n\nHeaven-Sent Good Fortune — these four characters are for those who have not met that person yet. Good fortune does not fall from the sky, it comes bec\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "quiet-philosophy",
+  "card": "天赐良缘",
+  "length_en": 205,
+  "date": "2026-11-30",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b0d26d33e3c7401222a06dd",
+        "dueAt": "2026-11-30T07:43:00.000Z"
+      }
+    }
+  }
+}
