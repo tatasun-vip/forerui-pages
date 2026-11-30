@@ -2,10 +2,11 @@ name: "Agent 8 · X 推广官 (X Promoter)"
 
 on:
   schedule:
-    # 每天 UTC 07:10 与 15:10 各一条（北京时间 15:10 / 23:10）
-    # 错开 agent2/3 与免费 LLM 限流窗口
-    - cron: "10 7 * * *"
-    - cron: "10 15 * * *"
+    # 美东高峰：UTC 13:00 = 9:00 ET（早通勤）；UTC 20:00 = 16:00 ET（下午活跃）
+    # 0 粉丝账号只能靠标签搜索流 + 高峰时段拿到自然曝光，深夜发=白发
+    - cron: "0 13 * * *"
+    - cron: "0 17 * * *"
+    - cron: "0 20 * * *"
   workflow_dispatch:
     inputs:
       seed:
@@ -31,6 +32,8 @@ jobs:
           X_SCHEDULED_AT: ${{ secrets.X_SCHEDULED_AT }}
         run: |
           set -u
+          # 每次运行都排到 10 分钟后，避免两次运行撞同一个 dueAt 被 Buffer 判重复
+          export X_SCHEDULED_AT="$(date -u -d '+10 minutes' +'%Y-%m-%dT%H:%M')"
           ARGS=""
           if [ -n "${{ inputs.seed }}" ]; then ARGS="--seed ${{ inputs.seed }}"; fi
           BUFFERED="false"
@@ -52,7 +55,7 @@ jobs:
         run: |
           DATE=$(date -u +'%Y-%m-%d')
           mkdir -p x-posts
-          cp /tmp/post.json "x-posts/${DATE}.json"
+          cp /tmp/post.json "x-posts/${DATE}-$(date -u +%H).json"
           bash .github/scripts/safe_push.sh "feat(x): X 帖子 $(date -u +%Y-%m-%d) [skip ci]"
 
       - name: 开 X 内容草稿 Issue

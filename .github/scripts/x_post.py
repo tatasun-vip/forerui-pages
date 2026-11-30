@@ -48,6 +48,12 @@ HISTORY_FILE = "x-posts.jsonl"
 BUFFER_GRAPHQL = "https://api.buffer.com"
 
 MAX_LEN = 280
+# 只有这些标签在 X 上有真实搜索量；中文自造标签等于零曝光。
+DISCOVER_TAGS = [
+    "Mindfulness", "Meditation", "SlowLiving", "Buddhism", "Calm",
+    "Journaling", "Ritual", "ChineseCulture", "InnerPeace", "Stillness",
+    "Gratitude", "MindfulLiving",
+]
 BANNED = [
     "治愈", "疗愈", "治疗", "保证", "有效率", "包治", "算命", "风水改运",
     "cure", "heal", "guarantee", "therapeutic",
@@ -105,7 +111,8 @@ SYSTEM_PROMPT = """你是 FORÊ（福尘）品牌的 X（Twitter）内容写手�
 1. 单条帖子（英文部分）必须 ≤ 280 字符。你会同时给出中文版和英文版，两个都要短。
 2. **绝对禁止**这些词：治愈、疗愈、治疗、保证、有效率、包治、算命、风水改运、cure、heal、guarantee、therapeutic。
 3. 功效只能写成「精神寄托 / 心境 / 心绪 / 符意 / 温养 / 陪伴」这类主观语汇。
-4. 允许出现链接。默认链接用 https://forerui.com/?src=x；若写「连载故事」支柱，链接改用地 https://blessing.forerui.com/story/（引导读下一则故事）。
+4. 链接会压低 X 曝光：只有 card-drop 与 story-serial 支柱可以在末尾放链接；其余支柱纯文字，不放链接。默认链接 https://forerui.com/?src=x；连载故事用 https://blessing.forerui.com/story/。
+4b. 英文正文里自然出现一次 FORÊ（不要写成 FORE / Foret）；品牌名放正文，不要当话题标签。
 5. 不要用"亲们""家人们""绝绝子"这类电商腔。
 6. 不要堆砌 emoji，最多 1 个。
 7. 英文是意译，不是直译；英文版要像母语者写的短诗或短句。
@@ -117,7 +124,7 @@ JSON 结构：
 
 要求：
 - zh 与 en 都要短。en 严格 ≤ 280 字符（含空格与链接）。
-- tags 恰好 3 个，第一个必须是 福尘FORÊ。
+- tags 恰好 3 个，只能从这几个英文可发现标签里选：Mindfulness / Meditation / SlowLiving / Buddhism / Calm / Journaling / Ritual / ChineseCulture / InnerPeace / Stillness / Gratitude / MindfulLiving。严禁使用中文标签、严禁自造标签——中文标签没有任何搜索量，等于零曝光。
 - reply_hooks 恰好 2 个开放式问题。
 - 链接：默认 https://forerui.com/?src=x；「连载故事」支柱用 https://blessing.forerui.com/story/
 """
@@ -278,7 +285,7 @@ def template_post(cards: list, pillar: dict, rng: random.Random) -> dict:
     return {
         "zh": zh,
         "en": clip_en(en),
-        "tags": ["福尘FORÊ", "手绘符文", "东方美学"],
+        "tags": ["Mindfulness", "Meditation", "SlowLiving"],
         "reply_hooks": ["你今天最想被哪四个字护着？", "这副手印，你会做到第几个？"],
         "pillar": pillar["key"],
         "card": card.get("chinese", ""),
@@ -420,7 +427,9 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=None)
     args = ap.parse_args()
 
-    seed = args.seed if args.seed is not None else int(time.time() // 86400)
+    # 按小时而不是按天取种子：一天两帖如果种子相同会选到同一张卡、生成近似文本，
+    # Buffer 会以 "already got this one scheduled or posted around the same time" 拒绝第二帖。
+    seed = args.seed if args.seed is not None else int(time.time() // 3600)
     rng = random.Random(seed)
 
     cards = load_cards()
@@ -441,7 +450,9 @@ def main() -> int:
         recent = "、".join(h.get("en", "")[:40] for h in history[-5:])
         parts.append(f"【最近发过（严禁重复）】{recent}")
     parts.append(
-        "【标签】只给 2-3 个，其中必须含中文标签 #福尘FORÊ。"
+        "【标签】只给 3 个英文可发现标签：Mindfulness / Meditation / SlowLiving / Buddhism / Calm / "
+        "Journaling / Ritual / ChineseCulture / InnerPeace / Stillness / Gratitude / MindfulLiving。"
+        "严禁中文标签或自造标签（中文标签零搜索量=零曝光）。"
         "【回复钩子】给 2 个能让真人自然接话的开放式问题。"
     )
 
@@ -491,6 +502,13 @@ def main() -> int:
             post = post2
         else:
             post = template_post(cards, pillar, rng)
+
+    # 兜底：模型经常无视标签指令，强制只保留有搜索量的英文标签
+    tags = [t.strip().lstrip("#") for t in (post.get("tags") or [])]
+    good = [t for t in tags if t in DISCOVER_TAGS]
+    if len(good) < 3:
+        good += [t for t in DISCOVER_TAGS if t not in good][: 3 - len(good)]
+    post["tags"] = good[:3]
 
     post["length_en"] = len(post.get("en", ""))
     post["date"] = time.strftime("%Y-%m-%d")
