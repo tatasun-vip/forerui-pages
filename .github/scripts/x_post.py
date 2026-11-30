@@ -317,8 +317,8 @@ def buffer_graphql(query: str, variables: dict | None = None) -> dict:
     return data.get("data", {})
 
 
-def _find_x_channel() -> tuple[str, str] | None:
-    """查 account → organizations → channels，找到 X/Twitter 频道与其 org。"""
+def _all_channels() -> list[tuple[str, str, str]]:
+    """查 account → organizations → channels，返回 [(id, service, orgId)]。"""
     q = """
     query {
       account {
@@ -329,8 +329,8 @@ def _find_x_channel() -> tuple[str, str] | None:
     acct = buffer_graphql(q).get("account") or {}
     orgs = acct.get("organizations") or []
     if not orgs:
-        # 有些账号 channels 不需要 org，尝试不带 org 查询
         orgs = [{"id": ""}]
+    out: list[tuple[str, str, str]] = []
     for org in orgs:
         oid = org.get("id", "")
         cq = """
@@ -350,8 +350,14 @@ def _find_x_channel() -> tuple[str, str] | None:
         except Exception:  # noqa: BLE001
             continue
         for c in channels:
-            if c.get("service") in ("twitter", "x"):
-                return c["id"], oid
+            out.append((c["id"], c.get("service", ""), oid))
+    return out
+
+
+def _find_x_channel() -> tuple[str, str] | None:
+    for cid, service, oid in _all_channels():
+        if service in ("twitter", "x"):
+            return cid, oid
     return None
 
 
@@ -430,6 +436,51 @@ def publish_to_buffer(post: dict) -> dict:
                             "result": cp, "image_fallback": True}
             return {"ok": False, "reason": f"create-error: {msg}"}
         return {"ok": True, "channel": channel_id, "org": org_id, "result": cp}
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "reason": f"create-failed: {e}"}
+
+
+def publish_to_tiktok(post: dict) -> dict:
+    """跨发到 TikTok：0 粉丝也能进推荐流，是比 X 更现实的曝光入口。"""
+    if not os.environ.get("BUFFER_ACCESS_TOKEN", ""):
+        return {"ok": False, "reason": "no-token"}
+    try:
+        channel = next(
+            ((cid, oid) for cid, svc, oid in _all_channels()
+             if svc in ("tiktok", "tiktok_business")), None
+        )
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "reason": f"channels-failed: {e}"}
+    if not channel:
+        return {"ok": False, "reason": "no-tiktok-channel"}
+    channel_id, _org_id = channel
+
+    # TikTok 不带外链（平台压低带链内容），标签保留
+    text = f"{post['en']}\n\n" + " ".join(f"#{t}" for t in post.get("tags", []))
+    assets = ([{"image": {"url": post["image_url"]}}]
+              if post.get("image_url") else [])
+    mutation = """
+    mutation($input: CreatePostInput!) {
+      createPost(input: $input) {
+        ... on PostActionSuccess { post { id dueAt } }
+        ... on MutationError { message }
+      }
+    }
+    """
+    inp = {
+        "text": text[:2200],
+        "channelId": channel_id,
+        "schedulingType": "automatic",
+        "mode": "addToQueue",
+        "assets": assets,
+        "needsApproval": False,
+    }
+    try:
+        res = buffer_graphql(mutation, {"input": inp})
+        cp = res.get("createPost") or {}
+        if "message" in cp:
+            return {"ok": False, "reason": f"create-error: {cp['message']}"}
+        return {"ok": True, "channel": channel_id, "result": cp}
     except Exception as e:  # noqa: BLE001
         return {"ok": False, "reason": f"create-failed: {e}"}
 
@@ -542,6 +593,13 @@ def main() -> int:
         else:
             log(f"Buffer 排程未成功：{buffer_result.get('reason')}")
     post["buffer"] = buffer_result
+
+    if args.buffer and buffer_result and buffer_result.get("ok"):
+        tiktok_result = publish_to_tiktok(post)
+        log(f"TikTok 跨发：{'成功' if tiktok_result.get('ok') else tiktok_result.get('reason')}")
+    else:
+        tiktok_result = None
+    post["tiktok"] = tiktok_result
 
     append_history({
         "date": post["date"],
