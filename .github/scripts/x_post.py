@@ -372,6 +372,11 @@ def publish_to_buffer(post: dict) -> dict:
     text = f"{post['en']}\n\n" + " ".join(f"#{t}" for t in post.get("tags", []))
     text = clip_en(text)
 
+    # X 上带图帖的曝光显著高于纯文字帖。卡面图在 forerui.com 上公网可访问，
+    # Buffer ImageAssetInput.url 直接吃公网 URL，无需先上传。
+    image_url = post.get("image_url", "")
+    assets = [{"image": {"url": image_url}}] if image_url else []
+
     # 有指定时间用 customScheduled，否则 addToQueue 让 Buffer 自动排到下一个空档
     if scheduled_at:
         due = scheduled_at if scheduled_at.endswith("Z") else scheduled_at + ":00.000Z"
@@ -389,7 +394,7 @@ def publish_to_buffer(post: dict) -> dict:
             "schedulingType": "automatic",
             "mode": "customScheduled",
             "dueAt": due,
-            "assets": [],
+            "assets": assets,
             "needsApproval": False,
         }
     else:
@@ -406,7 +411,7 @@ def publish_to_buffer(post: dict) -> dict:
             "channelId": channel_id,
             "schedulingType": "automatic",
             "mode": "addToQueue",
-            "assets": [],
+            "assets": assets,
             "needsApproval": False,
         }
 
@@ -414,7 +419,16 @@ def publish_to_buffer(post: dict) -> dict:
         res = buffer_graphql(mutation, {"input": inp})
         cp = res.get("createPost") or {}
         if "message" in cp:  # MutationError
-            return {"ok": False, "reason": f"create-error: {cp['message']}"}
+            msg = str(cp["message"])
+            # 图片 URL 若被 Buffer 拒绝，降级为纯文字帖，不能因为一张图就不发帖
+            if assets and any(k in msg.lower() for k in ("asset", "image", "media", "upload")):
+                inp["assets"] = []
+                res = buffer_graphql(mutation, {"input": inp})
+                cp = res.get("createPost") or {}
+                if "message" not in cp:
+                    return {"ok": True, "channel": channel_id, "org": org_id,
+                            "result": cp, "image_fallback": True}
+            return {"ok": False, "reason": f"create-error: {msg}"}
         return {"ok": True, "channel": channel_id, "org": org_id, "result": cp}
     except Exception as e:  # noqa: BLE001
         return {"ok": False, "reason": f"create-failed: {e}"}
@@ -509,6 +523,13 @@ def main() -> int:
     if len(good) < 3:
         good += [t for t in DISCOVER_TAGS if t not in good][: 3 - len(good)]
     post["tags"] = good[:3]
+
+    # 每帖挂对应卡面图：X 带图帖曝光高于纯文字帖，图 URL 走 forerui.com 公网
+    code = (card or {}).get("code", "")
+    if code:
+        post["image_url"] = (
+            f"https://forerui.com/images/runes/ed01/{code.upper()}_front.png"
+        )
 
     post["length_en"] = len(post.get("en", ""))
     post["date"] = time.strftime("%Y-%m-%d")
