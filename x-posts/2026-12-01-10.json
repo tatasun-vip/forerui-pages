@@ -1,0 +1,39 @@
+{
+  "zh": "天权立极 —— 天权是北斗的第四颗。古人把这颗星的位置说成\"立极\"——定中心。一个家里、一个公司…\nhttps://forerui.com/?src=x",
+  "en": "Tian Quan Establishes the Pivot.\n\nTian Quan is the fourth of the Dipper. The ancients gave this star the role of establishing the pivot — the center. In every home, every company, one \n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "story-serial",
+  "card": "天权立极",
+  "image_url": "https://forerui.com/images/runes/ed01/P20_front.png",
+  "length_en": 212,
+  "date": "2026-12-01",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b0e9fa12700c40f1aa3e4c4",
+        "dueAt": "2026-12-01T10:30:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": true,
+    "channel": "6aabd96bea19ca0bde67f5a2",
+    "result": {
+      "post": {
+        "id": "6b0e9fa12700c40f1aa3e512",
+        "dueAt": "2026-12-11T14:35:00.000Z"
+      }
+    }
+  }
+}
