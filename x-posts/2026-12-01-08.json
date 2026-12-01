@@ -1,0 +1,39 @@
+{
+  "zh": "恩爱不移 —— 恩爱不移，\"不移\"是这四个字里最重的。爱情里，移是常态——注意力会移，精力会移，…\nhttps://forerui.com/?src=x",
+  "en": "Love Unchanging.\n\nLove Unchanging — unchanging is the heaviest word. In love, shifting is normal. Attention shifts, energy shifts, liking shifts. Unchanging is not neve\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "use-case",
+  "card": "恩爱不移",
+  "image_url": "https://forerui.com/images/runes/ed01/P20_front.png",
+  "length_en": 196,
+  "date": "2026-12-01",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b0e87a712bfe4362f16cd74",
+        "dueAt": "2026-12-01T08:47:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": true,
+    "channel": "6aabd96bea19ca0bde67f5a2",
+    "result": {
+      "post": {
+        "id": "6b0e87a8bf51678f1e285ea5",
+        "dueAt": "2026-12-07T01:34:00.000Z"
+      }
+    }
+  }
+}
