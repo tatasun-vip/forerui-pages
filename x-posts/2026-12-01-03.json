@@ -1,0 +1,39 @@
+{
+  "zh": "招财进宝 —— 招财进宝，听着像迷信，其实你心里知道。它真正说的事是：你要主动去摸钱的样子。摸过…\nhttps://forerui.com/?src=x",
+  "en": "Summon Wealth and Treasure.\n\nSummon Wealth sounds like superstition. You know it is not. What it really says is: you have to know the feel of money. The abacus, the ledger, the st\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "membership",
+  "card": "招财进宝",
+  "image_url": "https://forerui.com/images/runes/ed01/B19_front.png",
+  "length_en": 207,
+  "date": "2026-12-01",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b0e40db10c83b182a899b94",
+        "dueAt": "2026-12-01T03:46:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": true,
+    "channel": "6aabd96bea19ca0bde67f5a2",
+    "result": {
+      "post": {
+        "id": "6b0e40dc10c83b182a899bf9",
+        "dueAt": "2026-12-04T14:35:00.000Z"
+      }
+    }
+  }
+}
