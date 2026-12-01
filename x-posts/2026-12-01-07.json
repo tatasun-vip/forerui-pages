@@ -1,0 +1,39 @@
+{
+  "zh": "金刚不坏 —— 金刚不坏，金刚是佛教里最硬的。这一张印的，是给那种被打过、被否定过、被骗过，但没…\nhttps://forerui.com/?src=x",
+  "en": "Diamond Indestructible.\n\nDiamond Indestructible — diamond is the hardest in Buddhism. This seal, for those who have been hit, denied, deceived, but did not break.\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "behind-the-scenes",
+  "card": "金刚不坏",
+  "image_url": "https://forerui.com/images/runes/ed01/R22_front.png",
+  "length_en": 190,
+  "date": "2026-12-01",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b0e7874d9c179bf3563e433",
+        "dueAt": "2026-12-01T07:43:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": true,
+    "channel": "6aabd96bea19ca0bde67f5a2",
+    "result": {
+      "post": {
+        "id": "6b0e7874d9c179bf3563e468",
+        "dueAt": "2026-12-06T01:41:00.000Z"
+      }
+    }
+  }
+}
