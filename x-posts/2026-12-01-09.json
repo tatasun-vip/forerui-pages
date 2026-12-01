@@ -1,0 +1,39 @@
+{
+  "zh": "深夜记账时，零钱一枚枚落进数字里。「日进斗金」听来很满，古人却懂得积少成多。把这枚符文放在零钱罐旁，提醒自己看见每一份积累。你会把它放在哪里？",
+  "en": "Late-night bookkeeping, one small sum at a time. “Gold Pours In Daily” sounds grand; its quiet wisdom is in the gradual. FORÊ’s rune belongs by your coin jar, a small sign to notice what gathers. What are you slowly building?",
+  "tags": [
+    "SlowLiving",
+    "ChineseCulture",
+    "Mindfulness"
+  ],
+  "reply_hooks": [
+    "What small habit helps you notice your progress?",
+    "Where would you place this rune in your daily life?"
+  ],
+  "pillar": "use-case",
+  "card": "日进斗金",
+  "image_url": "https://forerui.com/images/runes/ed01/Y15_front.png",
+  "length_en": 225,
+  "date": "2026-12-01",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b0e8e89007dac407a865384",
+        "dueAt": "2026-12-01T09:18:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": true,
+    "channel": "6aabd96bea19ca0bde67f5a2",
+    "result": {
+      "post": {
+        "id": "6b0e8e8af3f7339c64950df2",
+        "dueAt": "2026-12-07T23:34:00.000Z"
+      }
+    }
+  }
+}
