@@ -15,5 +15,4 @@ jobs:
         run: |
           curl -s -X POST https://api.buffer.com \
             -H "Authorization: Bearer $BT" -H "Content-Type: application/json" \
-            -d '{"query":"query { a: __type(name: \"PostType\") { enumValues { name } } b: __type(name: \"InstagramPostMetadataInput\") { inputFields { name } } }"}'
-
+            -d '{"query":"mutation($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }","variables":{"input":{"text":"Test IG metadata shape - ignore","channelId":"6aabd9bdea19ca0bde67f963","schedulingType":"notification","mode":"addToQueue","needsApproval":false,"assets":[{"image":{"url":"https://forerui.com/images/runes/ed01/Y01_front.png"}}],"metadata":{"instagram":{"type":"post","shouldShareToFeed":true}}}}}'
