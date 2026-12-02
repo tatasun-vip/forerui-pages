@@ -17,6 +17,6 @@ jobs:
             echo "deleting $ID"
             curl -s -X POST https://api.buffer.com \
               -H "Authorization: Bearer $BT" -H "Content-Type: application/json" \
-              -d "{\"query\":\"mutation(\$id: ID!) { deletePost(id: \$id) { success message } }\",\"variables\":{\"id\":\"$ID\"}}"
+              -d "{\"query\":\"mutation(\$input: DeletePostInput!) { deletePost(input: \$input) { __typename ... on MutationError { message } } }\",\"variables\":{\"input\":{\"id\":\"$ID\"}}}"
             echo
           done
