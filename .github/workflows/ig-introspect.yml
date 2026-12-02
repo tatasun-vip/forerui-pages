@@ -15,5 +15,5 @@ jobs:
         run: |
           curl -s -X POST https://api.buffer.com \
             -H "Authorization: Bearer $BT" -H "Content-Type: application/json" \
-            -d '{"query":"query { a: __type(name: \"ShareMode\") { enumValues { name description } } b: __type(name: \"SchedulingType\") { enumValues { name } } c: __type(name: \"CreatePostInput\") { inputFields { name } } }"}'
+            -d '{"query":"query { a: __type(name: \"CreatePostInput\") { inputFields { name type { name kind ofType { name kind ofType { name } } } } } b: __type(name: \"PostMetadataInput\") { inputFields { name type { name kind ofType { name } } } } c: __type(name: \"InstagramMetadataInput\") { inputFields { name type { name kind ofType { name } } } } }"}'
 
