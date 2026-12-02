@@ -1,6 +1,10 @@
 name: tmp-ig-introspect
 on:
   workflow_dispatch:
+    inputs:
+      x:
+        description: dummy
+        default: "1"
 jobs:
   probe:
     runs-on: ubuntu-latest
