@@ -1,6 +1,6 @@
 {
-  "zh": "千祥云集 —— 千祥比百福还过分。但我猜古人写这四个字，是给那种\"事情一件接一件就是顺\"的感觉的…\nhttps://forerui.com/?src=x",
-  "en": "A Thousand Auspicious Signs Gather.\n\nA Thousand Auspicious Signs is even more than a hundred. I think the old people wrote it for that feeling when one thing after another just goes right\n\nhttps://forerui.com/?src=x",
+  "zh": "铁壁铜墙 —— 铁壁铜墙，这是最普通的字。这一张印的，是给那种\"家里那道墙、那扇门、那扇窗\"还在…\nhttps://forerui.com/?src=x",
+  "en": "Iron Walls, Copper Fortress.\n\nIron Walls Copper Fortress — the most ordinary words. This seal, for those whose wall, door, window is still there. The wall is there, the home is the\n\nhttps://forerui.com/?src=x",
   "tags": [
     "Mindfulness",
     "Meditation",
@@ -10,10 +10,10 @@
     "你今天最想被哪四个字护着？",
     "这副手印，你会做到第几个？"
   ],
-  "pillar": "use-case",
-  "card": "千祥云集",
-  "image_url": "https://forerui.com/images/runes/ed01/Y04_front.png",
-  "length_en": 215,
+  "pillar": "card-drop",
+  "card": "铁壁铜墙",
+  "image_url": "https://forerui.com/images/runes/ed01/B11_front.png",
+  "length_en": 208,
   "date": "2026-12-02",
   "buffer": {
     "ok": true,
@@ -21,8 +21,8 @@
     "org": "6aab81526fa316fb6e3da4fa",
     "result": {
       "post": {
-        "id": "6b10022736ff560ac7a627bb",
-        "dueAt": "2026-12-02T11:43:00.000Z"
+        "id": "6b1002f9f15b5e1147c70d98",
+        "dueAt": "2026-12-02T11:47:00.000Z"
       }
     }
   },
@@ -35,8 +35,8 @@
     "channel": "6aabd9bdea19ca0bde67f963",
     "result": {
       "post": {
-        "id": "6b100229f15b5e1147c6a5f9",
-        "dueAt": "2026-12-07T12:01:00.000Z"
+        "id": "6b1002f9d81ea3f70eb75077",
+        "dueAt": "2026-12-08T11:46:00.000Z"
       }
     }
   }
