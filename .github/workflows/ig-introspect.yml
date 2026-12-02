@@ -9,29 +9,14 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: run real publish_to_instagram with debug
+      - name: delete test posts
         env:
-          BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
+          BT: ${{ secrets.BUFFER_ACCESS_TOKEN }}
         run: |
-          python3 -c "
-          import sys, json
-          sys.path.insert(0, '.github/scripts')
-          import importlib.util
-          spec = importlib.util.spec_from_file_location('xpost', '.github/scripts/x_post.py')
-          m = importlib.util.module_from_spec(spec)
-          spec.loader.exec_module(m)
-          print('CHANNELS:', json.dumps(m._all_channels()))
-          ch = [c for c in m._all_channels() if c[1] in ('instagram','instagram_business')]
-          print('IG_PICK:', json.dumps(ch))
-          post = {'en': 'Real script probe', 'tags': ['Mindfulness','Meditation','SlowLiving'], 'image_url': 'https://forerui.com/images/runes/ed01/Y01_front.png'}
-          import os
-          os.environ['BUFFER_ACCESS_TOKEN'] = m.os.environ.get('BUFFER_ACCESS_TOKEN','')
-          # 手动构造与函数相同的 inp 并打印，再调用真实函数
-          text = post['en'] + '\n\n' + ' '.join('#'+t for t in post['tags']) + '\n\n🔗 Link in bio'
-          assets = [{'image': {'url': post['image_url']}}]
-          cid = ch[0][0] if ch else None
-          print('DBG_TEXT:', repr(text[:80]))
-          r = m.publish_to_instagram(post)
-          print('REAL_RESULT:', json.dumps(r)[:400])
-          "
+          for ID in 6b100103b7370d9bdfffa55b 6b1003d2d81ea3f70eb7b984 6b1003d2e555b876c8cbb99f 6b1004b1d81ea3f70eb816db; do
+            echo "deleting $ID"
+            curl -s -X POST https://api.buffer.com \
+              -H "Authorization: Bearer $BT" -H "Content-Type: application/json" \
+              -d "{\"query\":\"mutation(\$id: ID!) { deletePost(id: \$id) { success message } }\",\"variables\":{\"id\":\"$ID\"}}"
+            echo
+          done
