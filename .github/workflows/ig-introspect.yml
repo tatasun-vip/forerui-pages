@@ -9,11 +9,10 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: introspect CreatePostMode + schedulingType
+      - name: introspect PostInputMetaData
         env:
           BT: ${{ secrets.BUFFER_ACCESS_TOKEN }}
         run: |
           curl -s -X POST https://api.buffer.com \
             -H "Authorization: Bearer $BT" -H "Content-Type: application/json" \
--d '{"query":"query { a: __type(name: \"PostInputMetaData\") { inputFields { name type { name kind ofType { name } } } } b: __type(name: \"PostMetadataInstagram\") { inputFields { name type { name kind ofType { name } } } } c: __type(name: \"InstagramPostInput\") { inputFields { name type { name kind ofType { name } } } } }"}' 
-
+            -d '{"query":"query { a: __type(name: \"PostInputMetaData\") { inputFields { name type { name kind ofType { name kind ofType { name } } } } } b: __type(name: \"PostMetadataInstagram\") { inputFields { name type { name kind ofType { name } } } } c: __type(name: \"InstagramPostInput\") { inputFields { name type { name kind ofType { name } } } } }"}'
