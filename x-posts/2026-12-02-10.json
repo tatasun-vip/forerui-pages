@@ -1,6 +1,6 @@
 {
-  "zh": "玄武镇北 —— 玄武镇北，玄武是龟蛇合体的神。古人把它放在北方，是给北方一个守。这一张印在朝北的…\nhttps://forerui.com/?src=x",
-  "en": "Black Tortoise Guards the North.\n\nBlack Tortoise Guards the North — Black Tortoise is a turtle-snake god. The ancients placed it in the north, to guard the north. This seal on the nort\n\nhttps://forerui.com/?src=x",
+  "zh": "南斗延寿 —— 南斗和北斗相对，一个管生一个管寿。古人写\"南斗延寿\"的时候特别温柔——延不是加，…\nhttps://forerui.com/?src=x",
+  "en": "The Southern Dipper Extends Life.\n\nThe Southern Dipper Extends Life — paired with the Northern one, one rules birth, one longevity. The ancients wrote extend gently. Extend is not add, \n\nhttps://forerui.com/?src=x",
   "tags": [
     "Mindfulness",
     "Meditation",
@@ -10,10 +10,10 @@
     "你今天最想被哪四个字护着？",
     "这副手印，你会做到第几个？"
   ],
-  "pillar": "story-serial",
-  "card": "玄武镇北",
-  "image_url": "https://forerui.com/images/runes/ed01/R24_front.png",
-  "length_en": 212,
+  "pillar": "card-drop",
+  "card": "南斗延寿",
+  "image_url": "https://forerui.com/images/runes/ed01/B09_front.png",
+  "length_en": 213,
   "date": "2026-12-02",
   "buffer": {
     "ok": true,
@@ -21,8 +21,8 @@
     "org": "6aab81526fa316fb6e3da4fa",
     "result": {
       "post": {
-        "id": "6b0ff6e89321515409fcbf22",
-        "dueAt": "2026-12-02T10:55:00.000Z"
+        "id": "6b0ff7b62237210278fc4ac4",
+        "dueAt": "2026-12-02T10:59:00.000Z"
       }
     }
   },
@@ -31,13 +31,13 @@
     "channel": "6aabd96bea19ca0bde67f5a2",
     "result": {
       "post": {
-        "id": "6b0ff6e99321515409fcbf83",
-        "dueAt": "2026-12-13T01:41:00.000Z"
+        "id": "6b0ff7b77f1c4095fc94db5b",
+        "dueAt": "2026-12-14T01:34:00.000Z"
       }
     }
   },
   "instagram": {
     "ok": false,
-    "reason": "create-failed: [{'message': 'Variable \"$input\" got invalid value \"notification\" at \"input.mode\"; Value \"notification\" does not exist in \"ShareMode\" enum.', 'locations': [{'line': 2, 'column': 14}], 'extensions': {'code': 'INTERNAL_SERVER_ERROR'}}]"
+    "reason": "create-error: Scheduled time should not be provided for add to queue (calculated automatically)"
   }
 }
