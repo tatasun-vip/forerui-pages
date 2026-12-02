@@ -9,21 +9,29 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: UA probe
+      - uses: actions/checkout@v4
+      - name: run real publish_to_instagram with debug
         env:
-          BT: ${{ secrets.BUFFER_ACCESS_TOKEN }}
+          BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
         run: |
-          echo "=== A UA=Fore-SEO/1.0 ==="
-          curl -s -X POST https://api.buffer.com -A "Fore-SEO/1.0" \
-            -H "Authorization: Bearer $BT" -H "Content-Type: application/json" \
-            -d '{"query":"mutation($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }","variables":{"input":{"text":"probe UA fore","channelId":"6aabd9bdea19ca0bde67f963","schedulingType":"notification","mode":"addToQueue","needsApproval":false,"assets":[{"image":{"url":"https://forerui.com/images/runes/ed01/Y01_front.png"}}],"metadata":{"instagram":{"type":"post","shouldShareToFeed":true}}}}}'
-          echo
-          echo "=== B UA=default curl ==="
-          curl -s -X POST https://api.buffer.com \
-            -H "Authorization: Bearer $BT" -H "Content-Type: application/json" \
-            -d '{"query":"mutation($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }","variables":{"input":{"text":"probe UA default","channelId":"6aabd9bdea19ca0bde67f963","schedulingType":"notification","mode":"addToQueue","needsApproval":false,"assets":[{"image":{"url":"https://forerui.com/images/runes/ed01/Y01_front.png"}}],"metadata":{"instagram":{"type":"post","shouldShareToFeed":true}}}}}'
-          echo
-          echo "=== C channels ==="
-          curl -s -X POST https://api.buffer.com \
-            -H "Authorization: Bearer $BT" -H "Content-Type: application/json" \
-            -d '{"query":"query { account { organizations { id channels { id service type } } } }"}'
+          python3 -c "
+          import sys, json
+          sys.path.insert(0, '.github/scripts')
+          import importlib.util
+          spec = importlib.util.spec_from_file_location('xpost', '.github/scripts/x_post.py')
+          m = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(m)
+          print('CHANNELS:', json.dumps(m._all_channels()))
+          ch = [c for c in m._all_channels() if c[1] in ('instagram','instagram_business')]
+          print('IG_PICK:', json.dumps(ch))
+          post = {'en': 'Real script probe', 'tags': ['Mindfulness','Meditation','SlowLiving'], 'image_url': 'https://forerui.com/images/runes/ed01/Y01_front.png'}
+          import os
+          os.environ['BUFFER_ACCESS_TOKEN'] = m.os.environ.get('BUFFER_ACCESS_TOKEN','')
+          # 手动构造与函数相同的 inp 并打印，再调用真实函数
+          text = post['en'] + '\n\n' + ' '.join('#'+t for t in post['tags']) + '\n\n🔗 Link in bio'
+          assets = [{'image': {'url': post['image_url']}}]
+          cid = ch[0][0] if ch else None
+          print('DBG_TEXT:', repr(text[:80]))
+          r = m.publish_to_instagram(post)
+          print('REAL_RESULT:', json.dumps(r)[:400])
+          "
