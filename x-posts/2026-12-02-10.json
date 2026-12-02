@@ -1,19 +1,19 @@
 {
-  "zh": "南斗延寿 —— 南斗和北斗相对，一个管生一个管寿。古人写\"南斗延寿\"的时候特别温柔——延不是加，…\nhttps://forerui.com/?src=x",
-  "en": "The Southern Dipper Extends Life.\n\nThe Southern Dipper Extends Life — paired with the Northern one, one rules birth, one longevity. The ancients wrote extend gently. Extend is not add, \n\nhttps://forerui.com/?src=x",
+  "zh": "心有灵犀｜Hearts Connected at a Glance\n古人借犀牛写下无言的默契。这枚符文，留给那些不必解释太多的时刻。\nhttps://forerui.com/?src=x",
+  "en": "Hearts Connected at a Glance. Ancient writers found a way to name the quiet ease of being understood. FORÊ keeps this symbol for the moments when words can rest.\nhttps://forerui.com/?src=x",
   "tags": [
+    "ChineseCulture",
     "Mindfulness",
-    "Meditation",
-    "SlowLiving"
+    "InnerPeace"
   ],
   "reply_hooks": [
-    "你今天最想被哪四个字护着？",
-    "这副手印，你会做到第几个？"
+    "What small gesture makes you feel understood?",
+    "When do you find words aren’t needed?"
   ],
-  "pillar": "card-drop",
-  "card": "南斗延寿",
-  "image_url": "https://forerui.com/images/runes/ed01/B09_front.png",
-  "length_en": 213,
+  "pillar": "quiet-philosophy",
+  "card": "心有灵犀",
+  "image_url": "https://forerui.com/images/runes/ed01/R18_front.png",
+  "length_en": 188,
   "date": "2026-12-02",
   "buffer": {
     "ok": true,
@@ -21,8 +21,8 @@
     "org": "6aab81526fa316fb6e3da4fa",
     "result": {
       "post": {
-        "id": "6b0ff7b62237210278fc4ac4",
-        "dueAt": "2026-12-02T10:59:00.000Z"
+        "id": "6b0ff8b59321515409fd7c01",
+        "dueAt": "2026-12-02T11:02:00.000Z"
       }
     }
   },
@@ -31,13 +31,13 @@
     "channel": "6aabd96bea19ca0bde67f5a2",
     "result": {
       "post": {
-        "id": "6b0ff7b77f1c4095fc94db5b",
-        "dueAt": "2026-12-14T01:34:00.000Z"
+        "id": "6b0ff8b62237210278fcbb0d",
+        "dueAt": "2026-12-14T23:34:00.000Z"
       }
     }
   },
   "instagram": {
     "ok": false,
-    "reason": "create-error: Scheduled time should not be provided for add to queue (calculated automatically)"
+    "reason": "create-error: Invalid post: Instagram posts require a type (post, story, or reel)."
   }
 }
