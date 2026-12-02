@@ -529,8 +529,8 @@ def publish_to_instagram(post: dict) -> dict:
     inp = {
         "text": text[:2200],
         "channelId": channel_id,
-        "schedulingType": "automatic",
-        "mode": "notification",
+        "schedulingType": "notification",  # IG 个人主页仅支持通知排程：到点推手机通知，App 里一键确认
+        "mode": "addToQueue",
         "dueAt": due,
         "assets": assets,
         "needsApproval": False,
