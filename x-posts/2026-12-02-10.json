@@ -1,0 +1,43 @@
+{
+  "zh": "比翼双飞 —— 比翼鸟是两只鸟一根翅膀，谁也飞不了。这话其实不是浪漫，是警告——你找的那个人，是…\nhttps://forerui.com/?src=x",
+  "en": "Flying Wing to Wing.\n\nThe paired birds share one wing. Neither can fly alone. This is not romance. It is a warning. Whoever you pick, you are tied for life. One wing breaks\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "membership",
+  "card": "比翼双飞",
+  "image_url": "https://forerui.com/images/runes/ed01/FR05_front.png",
+  "length_en": 200,
+  "date": "2026-12-02",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b0fef0ede0025f0b929fb5b",
+        "dueAt": "2026-12-02T10:22:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": true,
+    "channel": "6aabd96bea19ca0bde67f5a2",
+    "result": {
+      "post": {
+        "id": "6b0fef0fbdc1303b911c57dc",
+        "dueAt": "2026-12-12T09:29:00.000Z"
+      }
+    }
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+  }
+}
