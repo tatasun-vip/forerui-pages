@@ -1,6 +1,6 @@
 {
-  "zh": "比翼双飞 —— 比翼鸟是两只鸟一根翅膀，谁也飞不了。这话其实不是浪漫，是警告——你找的那个人，是…\nhttps://forerui.com/?src=x",
-  "en": "Flying Wing to Wing.\n\nThe paired birds share one wing. Neither can fly alone. This is not romance. It is a warning. Whoever you pick, you are tied for life. One wing breaks\n\nhttps://forerui.com/?src=x",
+  "zh": "玄武镇北 —— 玄武镇北，玄武是龟蛇合体的神。古人把它放在北方，是给北方一个守。这一张印在朝北的…\nhttps://forerui.com/?src=x",
+  "en": "Black Tortoise Guards the North.\n\nBlack Tortoise Guards the North — Black Tortoise is a turtle-snake god. The ancients placed it in the north, to guard the north. This seal on the nort\n\nhttps://forerui.com/?src=x",
   "tags": [
     "Mindfulness",
     "Meditation",
@@ -10,10 +10,10 @@
     "你今天最想被哪四个字护着？",
     "这副手印，你会做到第几个？"
   ],
-  "pillar": "membership",
-  "card": "比翼双飞",
-  "image_url": "https://forerui.com/images/runes/ed01/FR05_front.png",
-  "length_en": 200,
+  "pillar": "story-serial",
+  "card": "玄武镇北",
+  "image_url": "https://forerui.com/images/runes/ed01/R24_front.png",
+  "length_en": 212,
   "date": "2026-12-02",
   "buffer": {
     "ok": true,
@@ -21,8 +21,8 @@
     "org": "6aab81526fa316fb6e3da4fa",
     "result": {
       "post": {
-        "id": "6b0fef0ede0025f0b929fb5b",
-        "dueAt": "2026-12-02T10:22:00.000Z"
+        "id": "6b0ff6e89321515409fcbf22",
+        "dueAt": "2026-12-02T10:55:00.000Z"
       }
     }
   },
@@ -31,13 +31,13 @@
     "channel": "6aabd96bea19ca0bde67f5a2",
     "result": {
       "post": {
-        "id": "6b0fef0fbdc1303b911c57dc",
-        "dueAt": "2026-12-12T09:29:00.000Z"
+        "id": "6b0ff6e99321515409fcbf83",
+        "dueAt": "2026-12-13T01:41:00.000Z"
       }
     }
   },
   "instagram": {
     "ok": false,
-    "reason": "create-error: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+    "reason": "create-failed: [{'message': 'Variable \"$input\" got invalid value \"notification\" at \"input.mode\"; Value \"notification\" does not exist in \"ShareMode\" enum.', 'locations': [{'line': 2, 'column': 14}], 'extensions': {'code': 'INTERNAL_SERVER_ERROR'}}]"
   }
 }
