@@ -1,0 +1,43 @@
+{
+  "zh": "六丁六甲 —— 六丁六甲，这是道教里十二位护法的名字。古人把它们请到家里，门上贴一张。这一张印的…\nhttps://forerui.com/?src=x",
+  "en": "Six Ding Six Jia.\n\nSix Ding Six Jia — these are the names of twelve protectors in Daoism. The ancients invited them home, pasted one on the door. This seal, for those wh\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "behind-the-scenes",
+  "card": "六丁六甲",
+  "image_url": "https://forerui.com/images/runes/ed01/B17_front.png",
+  "length_en": 197,
+  "date": "2026-12-02",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b0fffb5d81ea3f70eb5b51f",
+        "dueAt": "2026-12-02T11:33:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": true,
+    "channel": "6aabd9bdea19ca0bde67f963",
+    "result": {
+      "post": {
+        "id": "6b0fffb5ea64aeeb7a255d3e",
+        "dueAt": "2026-12-03T02:09:00.000Z"
+      }
+    }
+  }
+}
