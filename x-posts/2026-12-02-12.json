@@ -1,0 +1,43 @@
+{
+  "zh": "前程似锦 —— 前程似锦，锦是织出来的。这一张印在你办公桌最里面那本你舍不得扔的本子上。…\nhttps://forerui.com/?src=x",
+  "en": "A Future Bright as Brocade.\n\nA Future Bright as Brocade — brocade is woven. This seal, on the innermost notebook on your desk, the one you cannot throw away.\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "quiet-philosophy",
+  "card": "前程似锦",
+  "image_url": "https://forerui.com/images/runes/ed01/FR04_front.png",
+  "length_en": 185,
+  "date": "2026-12-02",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b1015ce05e4acf013c6c0d8",
+        "dueAt": "2026-12-02T13:06:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": true,
+    "channel": "6aabd9bdea19ca0bde67f963",
+    "result": {
+      "post": {
+        "id": "6b1015cfec24354a478d1b9a",
+        "dueAt": "2026-12-08T11:46:00.000Z"
+      }
+    }
+  }
+}
