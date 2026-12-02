@@ -524,6 +524,8 @@ def publish_to_instagram(post: dict) -> dict:
         "mode": "addToQueue",
         "assets": assets,
         "needsApproval": False,
+        # IG 必须声明帖类型；shouldShareToFeed=Feed 图帖（内省 InstagramPostMetadataInput 得到）
+        "metadata": {"instagram": {"type": "post", "shouldShareToFeed": True}},
     }
     try:
         res = buffer_graphql(mutation, {"input": inp})
