@@ -515,23 +515,13 @@ def publish_to_instagram(post: dict) -> dict:
       }
     }
     """
-    # IG 个人主页：Buffer 只支持「通知排程」——到 dueAt 推手机通知，人在 App 里一键确认发布
-    # 下一个美东高峰档（UTC 13/17/20/22）作为 dueAt
-    now = time.gmtime()
-    slots = [13, 17, 20, 22]
-    hour = next((s for s in slots if s > now.tm_hour), slots[0])
-    due = (time.strftime("%Y-%m-%dT", now) + f"{hour:02d}:00:00Z")
-    if hour == slots[0] and hour <= now.tm_hour:  # 已过当天首档 → 排明天
-        due_t = time.strptime(due, "%Y-%m-%dT%H:%M:%SZ")
-        import calendar
-        ts = calendar.timegm(due_t) + 86400
-        due = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(ts))
+    # IG 个人主页：Buffer 只支持「通知排程」——schedulingType=notification，
+    # 到点推手机通知，人在 App 里一键确认发布；mode=addToQueue 时 dueAt 由系统自动算，不能传
     inp = {
         "text": text[:2200],
         "channelId": channel_id,
-        "schedulingType": "notification",  # IG 个人主页仅支持通知排程：到点推手机通知，App 里一键确认
+        "schedulingType": "notification",
         "mode": "addToQueue",
-        "dueAt": due,
         "assets": assets,
         "needsApproval": False,
     }
