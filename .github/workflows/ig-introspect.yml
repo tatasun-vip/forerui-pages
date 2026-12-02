@@ -9,37 +9,21 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: triple probe
+      - name: UA probe
         env:
           BT: ${{ secrets.BUFFER_ACCESS_TOKEN }}
         run: |
-          echo "=== A python urllib UA=curl/8.7.1 ==="
-          python3 - <<'PYEOF'
-            import json, urllib.request, os
-            token = os.environ["BT"]
-            inp = {"text":"probe A urllib curl-UA","channelId":"6aabd9bdea19ca0bde67f963","schedulingType":"notification","mode":"addToQueue","needsApproval":False,"assets":[{"image":{"url":"https://forerui.com/images/runes/ed01/Y01_front.png"}}],"metadata":{"instagram":{"type":"post","shouldShareToFeed":True}}}
-            body={"query":"mutation($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }","variables":{"input":inp}}
-            req=urllib.request.Request("https://api.buffer.com",data=json.dumps(body).encode(),method="POST",headers={"Content-Type":"application/json","Authorization":"Bearer "+token,"User-Agent":"curl/8.7.1"})
-            try:
-                d=json.loads(urllib.request.urlopen(req,timeout=30).read())
-                print("RESULT_A", json.dumps(d)[:300])
-            except Exception as e:
-                print("RESULT_A_ERR", str(e)[:300])
-          PYEOF
-          echo "=== B python urllib UA=Fore-SEO/1.0 ==="
-          python3 - <<'PYEOF'
-            import json, urllib.request, os
-            token = os.environ["BT"]
-            inp = {"text":"probe B urllib fore-UA","channelId":"6aabd9bdea19ca0bde67f963","schedulingType":"notification","mode":"addToQueue","needsApproval":False,"assets":[{"image":{"url":"https://forerui.com/images/runes/ed01/Y01_front.png"}}],"metadata":{"instagram":{"type":"post","shouldShareToFeed":True}}}
-            body={"query":"mutation($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }","variables":{"input":inp}}
-            req=urllib.request.Request("https://api.buffer.com",data=json.dumps(body).encode(),method="POST",headers={"Content-Type":"application/json","Authorization":"Bearer "+token,"User-Agent":"Fore-SEO/1.0"})
-            try:
-                d=json.loads(urllib.request.urlopen(req,timeout=30).read())
-                print("RESULT_B", json.dumps(d)[:300])
-            except Exception as e:
-                print("RESULT_B_ERR", str(e)[:300])
-          PYEOF
+          echo "=== A UA=Fore-SEO/1.0 ==="
+          curl -s -X POST https://api.buffer.com -A "Fore-SEO/1.0" \
+            -H "Authorization: Bearer $BT" -H "Content-Type: application/json" \
+            -d '{"query":"mutation($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }","variables":{"input":{"text":"probe UA fore","channelId":"6aabd9bdea19ca0bde67f963","schedulingType":"notification","mode":"addToQueue","needsApproval":false,"assets":[{"image":{"url":"https://forerui.com/images/runes/ed01/Y01_front.png"}}],"metadata":{"instagram":{"type":"post","shouldShareToFeed":true}}}}}'
+          echo
+          echo "=== B UA=default curl ==="
+          curl -s -X POST https://api.buffer.com \
+            -H "Authorization: Bearer $BT" -H "Content-Type: application/json" \
+            -d '{"query":"mutation($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }","variables":{"input":{"text":"probe UA default","channelId":"6aabd9bdea19ca0bde67f963","schedulingType":"notification","mode":"addToQueue","needsApproval":false,"assets":[{"image":{"url":"https://forerui.com/images/runes/ed01/Y01_front.png"}}],"metadata":{"instagram":{"type":"post","shouldShareToFeed":true}}}}}'
+          echo
           echo "=== C channels ==="
           curl -s -X POST https://api.buffer.com \
             -H "Authorization: Bearer $BT" -H "Content-Type: application/json" \
-            -d '{"query":"query { account { organizations { id channels { id service type avatar } } } }"}' | head -c 1200
+            -d '{"query":"query { account { organizations { id channels { id service type } } } }"}'
