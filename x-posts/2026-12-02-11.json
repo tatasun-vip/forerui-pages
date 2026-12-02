@@ -1,6 +1,6 @@
 {
-  "zh": "六丁六甲 —— 六丁六甲，这是道教里十二位护法的名字。古人把它们请到家里，门上贴一张。这一张印的…\nhttps://forerui.com/?src=x",
-  "en": "Six Ding Six Jia.\n\nSix Ding Six Jia — these are the names of twelve protectors in Daoism. The ancients invited them home, pasted one on the door. This seal, for those wh\n\nhttps://forerui.com/?src=x",
+  "zh": "千祥云集 —— 千祥比百福还过分。但我猜古人写这四个字，是给那种\"事情一件接一件就是顺\"的感觉的…\nhttps://forerui.com/?src=x",
+  "en": "A Thousand Auspicious Signs Gather.\n\nA Thousand Auspicious Signs is even more than a hundred. I think the old people wrote it for that feeling when one thing after another just goes right\n\nhttps://forerui.com/?src=x",
   "tags": [
     "Mindfulness",
     "Meditation",
@@ -10,10 +10,10 @@
     "你今天最想被哪四个字护着？",
     "这副手印，你会做到第几个？"
   ],
-  "pillar": "behind-the-scenes",
-  "card": "六丁六甲",
-  "image_url": "https://forerui.com/images/runes/ed01/B17_front.png",
-  "length_en": 197,
+  "pillar": "use-case",
+  "card": "千祥云集",
+  "image_url": "https://forerui.com/images/runes/ed01/Y04_front.png",
+  "length_en": 215,
   "date": "2026-12-02",
   "buffer": {
     "ok": true,
@@ -21,8 +21,8 @@
     "org": "6aab81526fa316fb6e3da4fa",
     "result": {
       "post": {
-        "id": "6b0fffb5d81ea3f70eb5b51f",
-        "dueAt": "2026-12-02T11:33:00.000Z"
+        "id": "6b10022736ff560ac7a627bb",
+        "dueAt": "2026-12-02T11:43:00.000Z"
       }
     }
   },
@@ -35,8 +35,8 @@
     "channel": "6aabd9bdea19ca0bde67f963",
     "result": {
       "post": {
-        "id": "6b0fffb5ea64aeeb7a255d3e",
-        "dueAt": "2026-12-03T02:09:00.000Z"
+        "id": "6b100229f15b5e1147c6a5f9",
+        "dueAt": "2026-12-07T12:01:00.000Z"
       }
     }
   }
