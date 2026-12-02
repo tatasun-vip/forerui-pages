@@ -485,6 +485,54 @@ def publish_to_tiktok(post: dict) -> dict:
         return {"ok": False, "reason": f"create-failed: {e}"}
 
 
+def publish_to_instagram(post: dict) -> dict:
+    """跨发到 Instagram：图卡帖 + 长 Caption，导流靠 bio 链接。"""
+    if not os.environ.get("BUFFER_ACCESS_TOKEN", ""):
+        return {"ok": False, "reason": "no-token"}
+    try:
+        channel = next(
+            ((cid, oid) for cid, svc, oid in _all_channels()
+             if svc in ("instagram", "instagram_business")), None
+        )
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "reason": f"channels-failed: {e}"}
+    if not channel:
+        return {"ok": False, "reason": "no-instagram-channel"}
+    channel_id, _org_id = channel
+
+    # IG 必须带图；无图直接跳过，不浪费配额
+    if not post.get("image_url"):
+        return {"ok": False, "reason": "no-image-for-instagram"}
+
+    # IG caption 不可点击链接，导流写 Link in bio
+    text = f"{post['en']}\n\n" + " ".join(f"#{t}" for t in post.get("tags", [])) + "\n\n🔗 Link in bio"
+    assets = [{"image": {"url": post["image_url"]}}]
+    mutation = """
+    mutation($input: CreatePostInput!) {
+      createPost(input: $input) {
+        ... on PostActionSuccess { post { id dueAt } }
+        ... on MutationError { message }
+      }
+    }
+    """
+    inp = {
+        "text": text[:2200],
+        "channelId": channel_id,
+        "schedulingType": "automatic",
+        "mode": "addToQueue",
+        "assets": assets,
+        "needsApproval": False,
+    }
+    try:
+        res = buffer_graphql(mutation, {"input": inp})
+        cp = res.get("createPost") or {}
+        if "message" in cp:
+            return {"ok": False, "reason": f"create-error: {cp['message']}"}
+        return {"ok": True, "channel": channel_id, "result": cp}
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "reason": f"create-failed: {e}"}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", help="输出 JSON 文件")
@@ -597,9 +645,13 @@ def main() -> int:
     if args.buffer and buffer_result and buffer_result.get("ok"):
         tiktok_result = publish_to_tiktok(post)
         log(f"TikTok 跨发：{'成功' if tiktok_result.get('ok') else tiktok_result.get('reason')}")
+        insta_result = publish_to_instagram(post)
+        log(f"Instagram 跨发：{'成功' if insta_result.get('ok') else insta_result.get('reason')}")
     else:
         tiktok_result = None
+        insta_result = None
     post["tiktok"] = tiktok_result
+    post["instagram"] = insta_result
 
     append_history({
         "date": post["date"],
