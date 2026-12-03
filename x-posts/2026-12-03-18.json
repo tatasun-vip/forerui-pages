@@ -1,0 +1,43 @@
+{
+  "zh": "兴旺发达 —— 兴旺发达，兴在前旺在后。这张印在你每天第一张便签或日历的左下角。…\nhttps://forerui.com/?src=x",
+  "en": "Prosperous and Flourishing.\n\nProsperous and Flourishing — prosper first, flourish after. This seal, at the bottom-left of your first sticky note or calendar.\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "quiet-philosophy",
+  "card": "兴旺发达",
+  "image_url": "https://forerui.com/images/runes/ed01/B23_front.png",
+  "length_en": 185,
+  "date": "2026-12-03",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b11b7d8ad6d075a99506451",
+        "dueAt": "2026-12-03T18:50:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": true,
+    "channel": "6aabd9bdea19ca0bde67f963",
+    "result": {
+      "post": {
+        "id": "6b11b7d94689bb56a2ccab70",
+        "dueAt": "2026-12-16T10:05:00.000Z"
+      }
+    }
+  }
+}
