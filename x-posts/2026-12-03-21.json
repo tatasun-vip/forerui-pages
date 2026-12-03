@@ -1,0 +1,37 @@
+{
+  "zh": "紫微星耀 —— 你努力很久了。加班、复盘、忍住没发的脾气，忍住没说出口的话。但你发现，方向这种东…\nhttps://forerui.com/?src=x",
+  "en": "The Purple Star Shines.\n\nYou have been working hard for a long time. The overtime, the review, the thing you did not say. Direction, you realize, is not solved by trying harde\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "membership",
+  "card": "紫微星耀",
+  "image_url": "https://forerui.com/images/runes/ed01/B07_front.png",
+  "length_en": 203,
+  "date": "2026-12-03",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b11dca16a9b756844694683",
+        "dueAt": "2026-12-03T21:27:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
