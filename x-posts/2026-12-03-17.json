@@ -1,0 +1,43 @@
+{
+  "zh": "堆金积玉 —— 堆金积玉这四个字说出来，舌头都发沉。其实哪有什么金山。是你每天存一块钱，是把不要…\nhttps://forerui.com/?src=x",
+  "en": "Piling Gold, Accumulating Jade.\n\nPiling Gold, Accumulating Jade — the words are heavy on the tongue. There is no mountain of gold. It is one dollar a day, the thing you did not buy, t\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "card-drop",
+  "card": "堆金积玉",
+  "image_url": "https://forerui.com/images/runes/ed01/R13_front.png",
+  "length_en": 211,
+  "date": "2026-12-03",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b11a0ffb9ee8a2976d58f33",
+        "dueAt": "2026-12-03T17:13:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": true,
+    "channel": "6aabd9bdea19ca0bde67f963",
+    "result": {
+      "post": {
+        "id": "6b11a1010d0c71d806778bd9",
+        "dueAt": "2026-12-15T11:46:00.000Z"
+      }
+    }
+  }
+}
