@@ -1,0 +1,37 @@
+{
+  "zh": "永结同心 —— 永结同心，这四个字你结婚那天听过一次，后来再也没听。其实它不是那一天的，是每一天…\nhttps://forerui.com/?src=x",
+  "en": "Bound Forever in Heart.\n\nBound Forever in Heart — you heard these four words on your wedding day, never again. But they are not for that day. They are for every day. One Heart\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "story-serial",
+  "card": "永结同心",
+  "image_url": "https://forerui.com/images/runes/ed01/P21_front.png",
+  "length_en": 203,
+  "date": "2026-12-05",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b148c296f7991d6c5e99281",
+        "dueAt": "2026-12-05T22:21:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
