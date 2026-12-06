@@ -1,0 +1,37 @@
+{
+  "zh": "招财进宝，不是替你赚钱，而是让钱认得你的手。每枚符文都有自己的季：九十天为一轮，到期可续请同一枚，也可换一枚重新起缘。季度、年度与永久，只是让下次选择不必从头决定。",
+  "en": "Summon Wealth and Treasure is no promise of riches. It’s a quiet reminder to know the feel of your own work. Each rune has its season: a 90-day cycle, then renew the same one or begin anew. FORÊ keeps the choice simple, for when the season turns.",
+  "tags": [
+    "Mindfulness",
+    "Ritual",
+    "ChineseCulture"
+  ],
+  "reply_hooks": [
+    "What small, tangible reminder helps you stay close to your intentions?",
+    "When a season ends, what tells you it’s time to continue—or begin again?"
+  ],
+  "pillar": "membership",
+  "card": "招财进宝",
+  "image_url": "https://forerui.com/images/runes/ed01/Y04_front.png",
+  "length_en": 246,
+  "date": "2026-12-06",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b15dea35a62e4e01af65edc",
+        "dueAt": "2026-12-06T22:25:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
