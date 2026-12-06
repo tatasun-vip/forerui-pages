@@ -1,0 +1,43 @@
+{
+  "zh": "福星高照 —— 你有没有过那种早晨，闹钟响之前就醒了。窗外还是灰的，脑子里却已经在算今天要扛多少…\nhttps://forerui.com/?src=x",
+  "en": "Blessings of the Auspicious Star.\n\nYou bet, eighty thousand people a year wake up before the alarm and start counting what they have to carry. This seal, gold and small, is the hand on \n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "use-case",
+  "card": "福星高照",
+  "image_url": "https://forerui.com/images/runes/ed01/P09_front.png",
+  "length_en": 213,
+  "date": "2026-12-06",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b14cebd917a597feb801ac8",
+        "dueAt": "2026-12-06T03:05:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": true,
+    "channel": "6aabd96bea19ca0bde67f5a2",
+    "result": {
+      "post": {
+        "id": "6b14cebd6f7991d6c5076f75",
+        "dueAt": "2026-12-20T01:41:00.000Z"
+      }
+    }
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
