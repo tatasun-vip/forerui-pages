@@ -1,0 +1,37 @@
+{
+  "zh": "天市云集 —— 天市是二十八宿之一，古人把它跟市场、商贾、交易放在一起。这颗星的意思不是让你多赚…\nhttps://forerui.com/?src=x",
+  "en": "Heavenly Market Gathers.\n\nHeavenly Market is one of the twenty-eight mansions. The ancients tied it to markets, merchants, trade. This star is not about earning more. It is abo\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "behind-the-scenes",
+  "card": "天市云集",
+  "image_url": "https://forerui.com/images/runes/ed01/B20_front.png",
+  "length_en": 204,
+  "date": "2026-12-06",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b14b7e68f3fff7d72a86472",
+        "dueAt": "2026-12-06T01:28:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
