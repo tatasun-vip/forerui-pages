@@ -1,0 +1,37 @@
+{
+  "zh": "三台护佑 —— 三台护佑，三台是三组星。古人把\"护\"字用得小心——不是救，是挡。护佑是你不察觉的…\nhttps://forerui.com/?src=x",
+  "en": "Three Platforms Guard.\n\nThree Platforms Guard — three groups of stars. The ancients used the word guard carefully. Not save, block. Guarding is someone blocks for you without\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "behind-the-scenes",
+  "card": "三台护佑",
+  "image_url": "https://forerui.com/images/runes/ed01/R23_front.png",
+  "length_en": 202,
+  "date": "2026-12-07",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b160cb9c706e62d561c525f",
+        "dueAt": "2026-12-07T01:42:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
