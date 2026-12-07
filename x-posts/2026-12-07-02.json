@@ -1,0 +1,43 @@
+{
+  "zh": "明堂聚灵 —— 明堂聚灵，明堂是额头前面那块。古人说\"聚灵\"是把灵收进来。这一张印在办公桌前抬头…\nhttps://forerui.com/?src=x",
+  "en": "Bright Hall Gathers Spirits.\n\nBright Hall Gathers Spirits — bright hall is the space in front of the forehead. The ancients said gather spirits is to gather in. This seal, where yo\n\nhttps://forerui.com/?src=x",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "use-case",
+  "card": "明堂聚灵",
+  "image_url": "https://forerui.com/images/runes/ed01/Y08_front.png",
+  "length_en": 208,
+  "date": "2026-12-07",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b1620c833eb5c4cdc66865c",
+        "dueAt": "2026-12-07T03:07:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": true,
+    "channel": "6aabd96bea19ca0bde67f5a2",
+    "result": {
+      "post": {
+        "id": "6b1620c9c54b0ff2c979ff5d",
+        "dueAt": "2026-12-21T01:34:00.000Z"
+      }
+    }
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
