@@ -218,7 +218,55 @@ def main():
     run_day(max(1, min(EVENT_DAYS, day)), a.outdir)
 
 
-def run_day(day: int, outdir: str):
+def write_pin_page(copy: dict, outdir: str, pages_base: str) -> str:
+    """生成一个带 og:image 的极简页，供 Pinterest「从网址收藏」抓图。"""
+    day = copy["day"]
+    rel_dir = outdir.replace("\\", "/").lstrip("./")
+    img_url = f"{pages_base.rstrip('/')}/{rel_dir}/{copy['image']}"
+    page_url = f"{pages_base.rstrip('/')}/{rel_dir}/pin-{day:02d}.html"
+    desc = copy["pinterest"]["description"].split("\n\n")[0]
+
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{copy['pinterest']['title']}</title>
+<meta name="description" content="{desc}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{copy['pinterest']['title']}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{img_url}">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="1500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{img_url}">
+<link rel="canonical" href="{page_url}">
+<style>
+:root{{--paper:#EDE4D3;--ink:#2B2118;--verm:#C02000;--gold:#B08A3E;--muted:#7A6A56}}
+*{{box-sizing:border-box;margin:0;padding:0}}
+body{{background:var(--paper);color:var(--ink);font-family:Georgia,"Songti SC",serif;text-align:center;padding:28px 18px 60px}}
+img{{max-width:100%;width:760px;height:auto;border:1px solid rgba(176,138,62,.35);display:block;margin:0 auto}}
+h1{{font-size:22px;font-weight:400;margin:26px auto 8px;max-width:720px;line-height:1.5}}
+p{{color:var(--muted);font-size:14px;line-height:1.8;max-width:640px;margin:12px auto}}
+a.cta{{display:inline-block;margin-top:22px;padding:14px 34px;background:var(--verm);color:#F5EFE2;text-decoration:none;letter-spacing:2px;font-size:14px}}
+.small{{font-size:11px;color:#9A8B76;margin-top:26px}}
+</style>
+</head>
+<body>
+<img src="{copy['image']}" alt="{copy['pinterest']['alt_text']}" width="1000" height="1500">
+<h1>{copy['zh']} — {copy['en']}</h1>
+<p>{desc}</p>
+<a class="cta" href="{LANDING}">Make this seal yours · 请这一枚福文 →</a>
+<p class="small">{SLOGAN_EN} · {SLOGAN_ZH}</p>
+</body>
+</html>
+"""
+    path = os.path.join(outdir, f"pin-{day:02d}.html")
+    open(path, "w", encoding="utf-8").write(html)
+    return page_url
+
+
+def run_day(day: int, outdir: str, pages_base: str = "https://tatasun-vip.github.io/forerui-pages"):
     code = pick_code(day)
     info = parse_seal(code)
     story = best_story(code, info)
@@ -232,9 +280,11 @@ def run_day(day: int, outdir: str):
     json.dump(copy, open(json_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     md_path = os.path.join(outdir, f"copy-day{day:02d}.md")
+    page_url = write_pin_page(copy, outdir, pages_base)
     with open(md_path, "w", encoding="utf-8") as f:
         f.write(f"# Day {day:02d} / {EVENT_DAYS} — {info['zh']} {info['en']}\n\n")
         f.write(f"**图片**：`{os.path.basename(img_path)}`\n\n")
+        f.write(f"**一键 pin 页**（Pinterest「从网址收藏」粘这个）：{page_url}\n\n")
         f.write("## Pinterest\n\n")
         f.write(f"**Board**: {copy['pinterest']['board']}\n\n")
         f.write(f"**Title**\n\n```\n{copy['pinterest']['title']}\n```\n\n")
@@ -248,6 +298,7 @@ def run_day(day: int, outdir: str):
     print(f"  image : {img_path}")
     print(f"  json  : {json_path}")
     print(f"  copy  : {md_path}")
+    print(f"  page  : {page_url}")
     print(f"  title : {copy['pinterest']['title']}")
 
 
