@@ -1,0 +1,37 @@
+{
+  "zh": "燕侣莺俦 —— 燕侣莺俦，字面是好鸟成双。我倒觉得是说那种轻的、不累的陪伴。燕子黄莺都不重，飞飞…\nhttps://forerui.com/collections/blind-box",
+  "en": "Swallow and Oriole Pair.\n\nSwallow and Oriole Pair — the words mean good birds in pairs. I think it means the light, un-tiring kind of company. Swallows and orioles are not heav\n\nhttps://forerui.com/collections/blind-box",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "behind-the-scenes",
+  "card": "燕侣莺俦",
+  "image_url": "https://forerui.com/images/runes/ed01/R04_front.png",
+  "length_en": 219,
+  "date": "2026-12-08",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b17b05694f7f1d40f7e323d",
+        "dueAt": "2026-12-08T07:32:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
