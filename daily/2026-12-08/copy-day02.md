@@ -2,6 +2,8 @@
 
 **图片**：`002_FY01.jpg`
 
+**一键 pin 页**（Pinterest「从网址收藏」粘这个）：https://tatasun-vip.github.io/forerui-pages/daily/2026-12-08/pin-02.html
+
 ## Pinterest
 
 **Board**: FORÊ · Chinese Blessing Cards
