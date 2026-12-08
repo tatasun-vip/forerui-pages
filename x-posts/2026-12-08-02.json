@@ -1,0 +1,43 @@
+{
+  "zh": "心有灵犀 —— 心有灵犀，灵是灵，犀是犀牛。古人用一种动物说一种感觉——世上最贵的，是不用说话就…\nhttps://forerui.com/collections/blind-box",
+  "en": "Hearts Connected at a Glance.\n\nHearts Connected at a Glance — ling is spirit, xi is rhinoceros. The ancients used an animal to name a feeling — the most expensive thing in the world\n\nhttps://forerui.com/collections/blind-box",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "use-case",
+  "card": "心有灵犀",
+  "image_url": "https://forerui.com/images/runes/ed01/R22_front.png",
+  "length_en": 224,
+  "date": "2026-12-08",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b177014633bd0885ba543e5",
+        "dueAt": "2026-12-08T02:58:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": true,
+    "channel": "6aabd96bea19ca0bde67f5a2",
+    "result": {
+      "post": {
+        "id": "6b177015633bd0885ba5443b",
+        "dueAt": "2026-12-21T23:34:00.000Z"
+      }
+    }
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
