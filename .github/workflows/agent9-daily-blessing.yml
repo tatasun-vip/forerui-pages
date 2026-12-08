@@ -1,0 +1,95 @@
+name: "Agent9 · Daily Blessing — 24 Days of Fortune"
+
+on:
+  schedule:
+    # UTC 09:00 = 北京 17:00（Pinterest 晚间活跃前置）
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "第几天 (1-24)，留空按日期自动算"
+        required: false
+        default: ""
+      days:
+        description: "一次生成多天，如 1,2,3（补发用）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install fonts & Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          python3 -m pip install --quiet --upgrade pip
+          python3 -m pip install --quiet pillow
+
+      - name: Generate today's blessing
+        id: gen
+        run: |
+          set -e
+          DAY_DIR="daily/$(date -u +%Y-%m-%d)"
+          mkdir -p "$DAY_DIR"
+          if [ -n "${{ inputs.days }}" ]; then
+            python3 .github/scripts/daily_blessing.py --days "${{ inputs.days }}" --outdir "$DAY_DIR"
+          elif [ -n "${{ inputs.day }}" ]; then
+            python3 .github/scripts/daily_blessing.py --day "${{ inputs.day }}" --outdir "$DAY_DIR"
+          else
+            python3 .github/scripts/daily_blessing.py --outdir "$DAY_DIR"
+          fi
+          echo "dir=$DAY_DIR" >> $GITHUB_OUTPUT
+          ls -la "$DAY_DIR"
+
+      - name: Commit
+        run: |
+          git config user.name "FORÊ Agent9"
+          git config user.email "agent9@forerui.com"
+          git add daily .github/scripts
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "feat(daily): $(date -u +%Y-%m-%d) blessing $(basename ${{ steps.gen.outputs.dir }})"
+            git push
+          fi
+
+      - name: Open issue with ready-to-paste copy
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const dir = '${{ steps.gen.outputs.dir }}';
+            const files = fs.readdirSync(dir).filter(f => f.endsWith('.md'));
+            let body = `## 今日福文已生成\n\n图片在仓库 \`${dir}/\`，本 issue 是可直接复制粘贴的文案。\n\nPinterest 操作: 创建 Pin → 上传 \`${dir}/*.jpg\` → 粘贴 Title / Description → 链接填 Description 里的 forerui.com 地址 → 画板选 **FORÊ · Chinese Blessing Cards**\n\n---\n\n`;
+            for (const f of files) {
+              body += fs.readFileSync(path.join(dir, f), 'utf8') + "\n\n---\n\n";
+            }
+            // 关闭昨天的同类 issue，避免堆积
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo,
+              state: 'open', labels: 'daily-blessing', per_page: 100
+            });
+            for (const it of issues.data) {
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: it.number, state: 'closed'
+              });
+            }
+            await github.rest.issues.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title: `[Daily Blessing] ${new Date().toISOString().slice(0,10)} — 复制文案去发 Pin`,
+              body, labels: ['daily-blessing']
+            });
