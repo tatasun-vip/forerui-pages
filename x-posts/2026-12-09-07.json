@@ -1,0 +1,37 @@
+{
+  "zh": "天赐良缘 —— 天赐良缘，这四个字是给还没遇到那个人的。良缘不是天上掉下来的，是你在等的时候把自…\nhttps://forerui.com/collections/blind-box",
+  "en": "Heaven-Sent Good Fortune.\n\nHeaven-Sent Good Fortune — these four characters are for those who have not met that person yet. Good fortune does not fall from the sky, it comes bec\n\nhttps://forerui.com/collections/blind-box",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "behind-the-scenes",
+  "card": "天赐良缘",
+  "image_url": "https://forerui.com/images/runes/ed01/B07_front.png",
+  "length_en": 220,
+  "date": "2026-12-09",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b18ff86485da12a24ffcc79",
+        "dueAt": "2026-12-09T07:22:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
