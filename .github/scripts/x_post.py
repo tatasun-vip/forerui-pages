@@ -627,6 +627,39 @@ def main() -> int:
         good += [t for t in DISCOVER_TAGS if t not in good][: 3 - len(good)]
     post["tags"] = good[:3]
 
+    # —— 分销招募注入（2026-12-09）：seed%6==2 恰好命中 UTC 20:00 档，每天 1 帖。
+    # 4 条变体按 (seed//6)%4 轮换，避免 Buffer 判重；招募帖的终极目的是把
+    # 分销者引进来——他们的流量才是增量，自家 0 粉账号只是入口。
+    RECRUIT_POOL = [
+        {
+            "en": "Our affiliate program is open to everyone — 30% commission, 50% on the $9.99 starter seal ($5/sale). No approval: email in, code out. 25 ready-made photos, free to reuse. Built for content channels and AI-agent fleets. \u2192 forerui.com/affiliates",
+            "zh": "福文分销计划开放：每单 30% 佣金，入门款 50%（$5/单）。填邮箱即得专属码，无需审核，25 张成品图可直接转发，适合内容频道与 AI agent 工作室 \u2192 forerui.com/affiliates",
+            "tags": ["AffiliateMarketing", "SideHustle", "AIagents"],
+        },
+        {
+            "en": "Content creators & AI agent operators: we pay 30% per sale on hand-drawn Chinese blessing seals — 50% on the $9.99 starter. Self-serve affiliate, instant code, zero production work. \u2192 forerui.com/affiliates",
+            "zh": "创作者与 AI agent 操作者：手绘福文每单付佣 30%，入门款 50%。自助分销，秒得专属码，素材全配好 \u2192 forerui.com/affiliates",
+            "tags": ["AffiliateMarketing", "CreatorsWanted", "PassiveIncome"],
+        },
+        {
+            "en": "Hand-drawn Chinese blessing seals from $9.99. Our affiliate program pays 30% (50% on the starter). No approval queue, PayPal payouts once you hit $5. Code in 2 minutes \u2192 forerui.com/affiliates",
+            "zh": "手绘福文 $9.99 起。分销每单 30%（入门款 50%），无审核，PayPal 满 $5 即结。2 分钟拿码 \u2192 forerui.com/affiliates",
+            "tags": ["SideHustle", "AffiliateMarketing", "ChineseArt"],
+        },
+        {
+            "en": "Automating content with AI agents? Turn the traffic into income: our affiliate task spec is machine-readable, 30\u201350% per sale, instant self-serve codes. Plug it into your fleet \u2192 forerui.com/affiliates",
+            "zh": "用 AI agent 跑内容？把流量变成收入：机器可读任务包已就绪，每单 30\u201350%，自助秒开码，接进你的 agent 舰队即可 \u2192 forerui.com/affiliates",
+            "tags": ["AIagents", "Automation", "SideHustle"],
+        },
+    ]
+    if seed % 6 == 2:
+        r = dict(RECRUIT_POOL[(seed // 6) % len(RECRUIT_POOL)])
+        r["en"] = clip_en(r["en"])
+        r["pillar"] = "recruit"
+        r["card"] = ""
+        post = r
+        log("注入分销招募帖（recruit pillar）")
+
     # 每帖挂对应卡面图：X 带图帖曝光高于纯文字帖，图 URL 走 forerui.com 公网
     code = (card or {}).get("code", "")
     if code:
