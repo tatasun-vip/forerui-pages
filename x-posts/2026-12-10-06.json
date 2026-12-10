@@ -1,0 +1,37 @@
+{
+  "zh": "太乙垂光 —— 太乙垂光，太乙是天之最尊。古人写\"垂光\"——垂是把光放低。光本来在天上，太乙把它…\nhttps://forerui.com/collections/blind-box",
+  "en": "Tai Yi Casts Its Light.\n\nTai Yi Casts Its Light — Tai Yi is the most honored in heaven. The ancients wrote casts light — chui means to lower. Light was in the sky. Tai Yi lowe\n\nhttps://forerui.com/collections/blind-box",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "quiet-philosophy",
+  "card": "太乙垂光",
+  "image_url": "https://forerui.com/images/runes/ed01/R17_front.png",
+  "length_en": 218,
+  "date": "2026-12-10",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b1a48f9263843d08b461da0",
+        "dueAt": "2026-12-10T06:48:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
