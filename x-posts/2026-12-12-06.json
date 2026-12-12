@@ -1,0 +1,43 @@
+{
+  "zh": "万事亨通 —— 万事亨通，太绝对了，谁信。但偶尔有那么一天，你回邮件一封就中，开会一句话就成，连…\nhttps://forerui.com/collections/blind-box",
+  "en": "All Things Go Smoothly.\n\nAll Things Go Smoothly — too absolute, no one believes it. But some days, one email works, one sentence in a meeting lands, even the parking spot open\n\nhttps://forerui.com/collections/blind-box",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "quiet-philosophy",
+  "card": "万事亨通",
+  "image_url": "https://forerui.com/images/runes/ed01/FR04_front.png",
+  "length_en": 218,
+  "date": "2026-12-12",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b1ce869e4127730e14563f0",
+        "dueAt": "2026-12-12T06:33:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": true,
+    "channel": "6aabd96bea19ca0bde67f5a2",
+    "result": {
+      "post": {
+        "id": "6b1ce86ae4127730e1456501",
+        "dueAt": "2026-12-25T14:35:00.000Z"
+      }
+    }
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
