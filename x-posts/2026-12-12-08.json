@@ -1,0 +1,33 @@
+{
+  "en": "Content creators & AI agent operators: we pay 30% per sale on hand-drawn Chinese blessing seals — 50% on the $9.99 starter. Self-serve affiliate, instant code, zero production work. → forerui.com/affiliates",
+  "zh": "创作者与 AI agent 操作者：手绘福文每单付佣 30%，入门款 50%。自助分销，秒得专属码，素材全配好 → forerui.com/affiliates",
+  "tags": [
+    "AffiliateMarketing",
+    "CreatorsWanted",
+    "PassiveIncome"
+  ],
+  "pillar": "recruit",
+  "card": "",
+  "image_url": "https://forerui.com/images/runes/ed01/R03_front.png",
+  "length_en": 206,
+  "date": "2026-12-12",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b1d0849669944ad5fc1da61",
+        "dueAt": "2026-12-12T08:49:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
