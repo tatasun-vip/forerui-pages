@@ -1,0 +1,43 @@
+{
+  "zh": "雷部敕令 —— 雷部敕令，雷部是天上一支执法的队伍。古人写\"敕令\"二字最重——敕是命令，令是执行…\nhttps://forerui.com/collections/blind-box",
+  "en": "Thunder Command.\n\nThunder Command — Thunder Department is a law-enforcement team in heaven. The ancients wrote the two characters chi ling with the heaviest meaning. Ch\n\nhttps://forerui.com/collections/blind-box",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "card-drop",
+  "card": "雷部敕令",
+  "image_url": "https://forerui.com/images/runes/ed01/B17_front.png",
+  "length_en": 211,
+  "date": "2026-12-13",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b1e278ccc218f1d978548f1",
+        "dueAt": "2026-12-13T05:14:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": true,
+    "channel": "6aabd96bea19ca0bde67f5a2",
+    "result": {
+      "post": {
+        "id": "6b1e278dbee0e9daaebe1612",
+        "dueAt": "2026-12-27T01:41:00.000Z"
+      }
+    }
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
