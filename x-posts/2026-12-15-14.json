@@ -1,0 +1,33 @@
+{
+  "en": "Hand-drawn Chinese blessing seals from $9.99. Our affiliate program pays 30% (50% on the starter). No approval queue, PayPal payouts once you hit $5. Code in 2 minutes → forerui.com/affiliates",
+  "zh": "手绘福文 $9.99 起。分销每单 30%（入门款 50%），无审核，PayPal 满 $5 即结。2 分钟拿码 → forerui.com/affiliates",
+  "tags": [
+    "SideHustle",
+    "AffiliateMarketing",
+    "ChineseArt"
+  ],
+  "pillar": "recruit",
+  "card": "",
+  "image_url": "https://forerui.com/images/runes/ed01/R08_front.png",
+  "length_en": 192,
+  "date": "2026-12-15",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b2154468829b86a3c07a258",
+        "dueAt": "2026-12-15T15:01:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
