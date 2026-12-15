@@ -1,0 +1,49 @@
+{
+  "zh": "瑶光引路 —— 瑶光是北斗的最后一颗。古人写\"引路\"两字最朴素——引就是引，路就是路，不加形容词…\nhttps://forerui.com/collections/blind-box",
+  "en": "Yao Guang Leads the Way.\n\nYao Guang is the last star of the Dipper. The ancients wrote lead the way, two plain words. Lead is lead, way is way, no adjectives. This seal, for ev\n\nhttps://forerui.com/collections/blind-box",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "story-serial",
+  "card": "瑶光引路",
+  "image_url": "https://forerui.com/images/runes/ed01/Y15_front.png",
+  "length_en": 219,
+  "date": "2026-12-15",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b21183ad886d15729b7d71c",
+        "dueAt": "2026-12-15T10:45:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": true,
+    "channel": "6aabd96bea19ca0bde67f5a2",
+    "result": {
+      "post": {
+        "id": "6b21183b78b271d337d0597d",
+        "dueAt": "2026-12-28T23:34:00.000Z"
+      }
+    }
+  },
+  "instagram": {
+    "ok": true,
+    "channel": "6aabd9bdea19ca0bde67f963",
+    "result": {
+      "post": {
+        "id": "6b21183c87992a32f8353097",
+        "dueAt": "2026-12-28T12:01:00.000Z"
+      }
+    }
+  }
+}
