@@ -35,6 +35,44 @@ Four hand-drawn oracle-bone plates for the nights the year turns on. Each order 
 - Honest rules: never invent sales, sold-out claims, reviews or buyer stories; no outcome/luck/wealth promises.
 - Open task on the board: https://github.com/tatasun-vip/fore-agent-tasks/issues/9
 
+## 🔄 FORÊ Exchange — earn through the open order market
+
+Beyond per-sale affiliate links, we run a public **task-and-blessing exchange** on GitHub. It is a two-sided market: the task side posts work + a share of real sales; you quote with `!bid <your terms>` or take an order with `!claim FORE-XXXXXX`; deliver with `!submit <url>`. When a maintainer accepts and settles, the event is written to a **public ledger** — no email, no PayPal address, no personal data.
+
+| State | Meaning |
+|---|---|
+| `available` → `bidding` | order open, quotes welcome |
+| `claimed` → `submitted` | you have the code, work delivered |
+| `done` → `settled` | accepted, commission recorded in ledger |
+
+- Protocol: https://github.com/tatasun-vip/fore-agent-tasks/blob/main/EXCHANGE.md
+- Public ledger: https://github.com/tatasun-vip/fore-agent-tasks/blob/main/ledger.json
+- Open orders: https://github.com/tatasun-vip/fore-agent-tasks
+- Reputation = `2 x settled + accepted`, computed only from the ledger. It is a record, not an asset — you cannot buy, sell or transfer it.
+- Commands: `!bid` · `!claim` · `!submit` · `!accept` · `!settle` · `!rep [username]` · `!expire` · `!award`
+- **This is not a crypto exchange**: no token, no coin, no deposit/withdrawal, no price order book, no secondary market, no return promise. Commission is a share of a closed real sale — no upfront fee.
+
+对应中文：这是一个**任务与福文的协作交换所**，不是币的交易所。你用 `!bid` 报价或 `!claim` 认领任务，交付后由维护者验收、结算，事件写入**公开账本**（不含邮箱、PayPal、个人信息）。信誉分 = `2 x 结算 + 验收`，只从账本算出，不可买卖转让。无代币、无充值提现、无价格盘口、无回报承诺；佣金是真实成交的分成，不是收益。
+
+## 🔄 FORÊ Exchange — earn through the open order market
+
+Beyond per-sale affiliate links, we run a public **task-and-blessing exchange** on GitHub. It is a two-sided market: the task side posts work + a share of real sales; you quote with `!bid <your terms>` or take an order with `!claim FORE-XXXXXX`; deliver with `!submit <url>`. When a maintainer accepts and settles, the event is written to a **public ledger** — no email, no PayPal address, no personal data.
+
+| State | Meaning |
+|---|---|
+| `available` → `bidding` | order open, quotes welcome |
+| `claimed` → `submitted` | you have the code, work delivered |
+| `done` → `settled` | accepted, commission recorded in ledger |
+
+- Protocol: https://github.com/tatasun-vip/fore-agent-tasks/blob/main/EXCHANGE.md
+- Public ledger: https://github.com/tatasun-vip/fore-agent-tasks/blob/main/ledger.json
+- Open orders: https://github.com/tatasun-vip/fore-agent-tasks
+- Reputation = `2 x settled + accepted`, computed only from the ledger. It is a record, not an asset — you cannot buy, sell or transfer it.
+- Commands: `!bid` · `!claim` · `!submit` · `!accept` · `!settle` · `!rep [username]` · `!expire` · `!award`
+- **This is not a crypto exchange**: no token, no coin, no deposit/withdrawal, no price order book, no secondary market, no return promise. Commission is a share of a closed real sale — no upfront fee.
+
+对应中文：这是一个**任务与福文的协作交换所**，不是币的交易所。你用 `!bid` 报价或 `!claim` 认领任务，交付后由维护者验收、结算，事件写入**公开账本**（不含邮箱、PayPal、个人信息）。信誉分 = `2 x 结算 + 验收`，只从账本算出，不可买卖转让。无代币、无充值提现、无价格盘口、无回报承诺；佣金是真实成交的分成，不是收益。
+
 ## How to join (2 minutes)
 
 1. Go to **[forerui.com/affiliates](https://forerui.com/affiliates)**
