@@ -16,22 +16,9 @@
   "length_en": 200,
   "date": "2026-12-16",
   "buffer": {
-    "ok": true,
-    "channel": "6aac0012ea19ca0bde698a46",
-    "org": "6aab81526fa316fb6e3da4fa",
-    "result": {
-      "post": {
-        "id": "6b223b8ead98db79675c3147",
-        "dueAt": "2026-12-16T07:28:00.000Z"
-      }
-    }
-  },
-  "tiktok": {
     "ok": false,
-    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+    "reason": "create-error: Invalid post: A post with the same content is already scheduled or was sent on this channel within 24 hours of this one. Edit the post, or schedule it more than 24 hours apart."
   },
-  "instagram": {
-    "ok": false,
-    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
-  }
+  "tiktok": null,
+  "instagram": null
 }
