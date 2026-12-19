@@ -1,0 +1,39 @@
+{
+  "en": "Automating content with AI agents? Turn the traffic into income: our affiliate task spec is machine-readable, 30–50% per sale, instant self-serve codes. Plug it into your fleet → forerui.com/affiliates",
+  "zh": "用 AI agent 跑内容？把流量变成收入：机器可读任务包已就绪，每单 30–50%，自助秒开码，接进你的 agent 舰队即可 → forerui.com/affiliates",
+  "tags": [
+    "AIagents",
+    "Automation",
+    "SideHustle"
+  ],
+  "pillar": "recruit",
+  "card": "",
+  "image_url": "https://forerui.com/images/runes/ed01/P02_front.png",
+  "length_en": 201,
+  "date": "2026-12-19",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b26e41b8853afb10be42f59",
+        "dueAt": "2026-12-19T20:16:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": true,
+    "channel": "6aabd96bea19ca0bde67f5a2",
+    "result": {
+      "post": {
+        "id": "6b26e41ccdca2b4c2a36a396",
+        "dueAt": "2026-12-21T23:34:00.000Z"
+      }
+    }
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
