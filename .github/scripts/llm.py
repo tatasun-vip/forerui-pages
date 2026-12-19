@@ -28,7 +28,7 @@ import urllib.error
 import urllib.request
 
 FREE_ENDPOINT = "https://text.pollinations.ai/openai"
-DEFAULT_MODEL = os.environ.get("LLM_MODEL", "openai")
+DEFAULT_MODEL = os.environ.get("LLM_MODEL", "openai-fast")
 
 
 def log(msg: str) -> None:

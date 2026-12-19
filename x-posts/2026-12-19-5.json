@@ -1,0 +1,20 @@
+[gen] 卡片 124 枚，历史帖子 77 条
+[gen] 与历史重复，换支柱重试
+{
+  "zh": "金甲神威 —— 金甲神威，金甲是金色的铠甲。这一张印的，是给那种把自己穿得整整齐齐出门的人。铠甲…\nhttps://forerui.com/collections/blind-box",
+  "en": "Golden Armor Divine Might.\n\nGolden Armor Divine Might — golden armor is the golden armor. This seal, for those who dress neatly to go out. Armor is not for others to see. It is f\n\nhttps://forerui.com/collections/blind-box",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "card-drop",
+  "card": "八威镇邪",
+  "image_url": "https://forerui.com/images/runes/ed01/B05_front.png",
+  "length_en": 221,
+  "date": "2026-12-19"
+}
