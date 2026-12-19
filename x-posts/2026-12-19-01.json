@@ -1,0 +1,37 @@
+{
+  "zh": "日进斗金 —— 固定版里选了日进斗金，是因为每天学 15 分钟比周末突击 10 小时有用。这一张…\nhttps://forerui.com/collections/blind-box",
+  "en": "Gold Pours In Daily.\n\nIn the fixed edition, this was chosen because 15 minutes daily beats 10 hours on weekends. This seal, on your desk lamp base.\n\nhttps://forerui.com/collections/blind-box",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "quiet-philosophy",
+  "card": "日进斗金",
+  "image_url": "https://forerui.com/images/runes/ed01/B03_front.png",
+  "length_en": 190,
+  "date": "2026-12-19",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b25d72c2b6ec5ec494db74f",
+        "dueAt": "2026-12-19T01:09:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
