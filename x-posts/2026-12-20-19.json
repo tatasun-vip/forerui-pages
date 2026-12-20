@@ -1,0 +1,37 @@
+{
+  "zh": "财运亨通 —— 固定版里选了财运亨通，是因为人脉也是财。这一张印在你的电话本或微信通讯录第一页上…\nhttps://forerui.com/collections/blind-box",
+  "en": "Wealth and Fortune Flow Freely.\n\nIn the fixed edition, this was chosen because connections are also fortune. This seal, above the first page of your phone book or WeChat contacts.\n\nhttps://forerui.com/collections/blind-box",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "behind-the-scenes",
+  "card": "财运亨通",
+  "image_url": "https://forerui.com/images/runes/ed01/B17_front.png",
+  "length_en": 222,
+  "date": "2026-12-20",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b282776f2c012c1b7754c84",
+        "dueAt": "2026-12-20T19:16:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
