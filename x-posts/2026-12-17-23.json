@@ -1,0 +1,37 @@
+{
+  "zh": "鸾凤和鸣 —— 鸾凤和鸣，古人把两种鸟配在一起——凤是雌，雄叫凰。但我最喜欢的是那个\"鸣\"字。它…\nhttps://forerui.com/collections/blind-box",
+  "en": "Phoenixes Sing in Harmony.\n\nPhoenixes Sing in Harmony — the ancients paired two birds. But I love the word sing. It is sound, it is you still willing to fight, to say something, \n\nhttps://forerui.com/collections/blind-box",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "card-drop",
+  "card": "鸾凤和鸣",
+  "image_url": "https://forerui.com/images/runes/ed01/B01_front.png",
+  "length_en": 221,
+  "date": "2026-12-17",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b246cec9ad967ec1ed7c101",
+        "dueAt": "2026-12-17T23:23:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}

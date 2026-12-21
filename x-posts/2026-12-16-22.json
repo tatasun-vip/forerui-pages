@@ -1,0 +1,37 @@
+{
+  "zh": "神将护身 —— 神将护身，神将是天上的兵。古人写\"护身\"是贴身的意思。这一张印的，是给那种你身边…\nhttps://forerui.com/collections/blind-box",
+  "en": "Divine General Protects.\n\nDivine General Protects — divine general is a soldier in heaven. The ancients wrote protect body as close to the body. This seal, for that person next\n\nhttps://forerui.com/collections/blind-box",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "story-serial",
+  "card": "神将护身",
+  "image_url": "https://forerui.com/images/runes/ed01/Y08_front.png",
+  "length_en": 219,
+  "date": "2026-12-16",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b2311535124c03760e6cfbf",
+        "dueAt": "2026-12-16T22:40:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}

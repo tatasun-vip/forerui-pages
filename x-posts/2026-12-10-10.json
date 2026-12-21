@@ -1,0 +1,37 @@
+{
+  "zh": "相敬如宾 —— 固定版里选了相敬如宾，是因为\"敬\"字最难。亲是本能，敬是要练的。这一张印在客厅最…\nhttps://forerui.com/collections/blind-box",
+  "en": "Mutual Respect as Guests.\n\nIn the fixed edition, this was chosen because jing (respect) is hardest. Qin (closeness) is instinct, jing is practice. This seal, on the most visible\n\nhttps://forerui.com/collections/blind-box",
+  "tags": [
+    "Mindfulness",
+    "Meditation",
+    "SlowLiving"
+  ],
+  "reply_hooks": [
+    "你今天最想被哪四个字护着？",
+    "这副手印，你会做到第几个？"
+  ],
+  "pillar": "story-serial",
+  "card": "相敬如宾",
+  "image_url": "https://forerui.com/images/runes/ed01/B06_front.png",
+  "length_en": 220,
+  "date": "2026-12-10",
+  "buffer": {
+    "ok": true,
+    "channel": "6aac0012ea19ca0bde698a46",
+    "org": "6aab81526fa316fb6e3da4fa",
+    "result": {
+      "post": {
+        "id": "6b1a79db03a432177a95d0b0",
+        "dueAt": "2026-12-10T10:16:00.000Z"
+      }
+    }
+  },
+  "tiktok": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "create-error: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+}
