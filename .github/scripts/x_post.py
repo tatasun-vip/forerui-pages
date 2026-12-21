@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 """
-FORÊ Agent 8 · X 推广官 —— 帖子生成 + Buffer 排程
+FORÊ Agent 8 · X 推广官 —— 美国市场推广草稿生成
 
 职责
 ----
-1. 每天生成 1-2 条中英对照的 X 帖子（280 字符内）
-2. 生成话题标签、回复建议、内容日历
-3. 若配置了 BUFFER_ACCESS_TOKEN，则通过 Buffer REST API v1 排程；否则只产出草稿
+1. 每次生成 1 条美国市场英文推广草稿（280 字符内）
+2. 生成话题标签、真人回复钩子与单品页链接
+3. 默认只产出草稿；只有显式 --buffer 才会排程（定期工作流不使用）
 
 严格约束
 --------
 - 单条 ≤ 280 字符（英文按字符计），超长自动截断并重算
-- 同一天不重复：与仓库内 `x-posts.jsonl` 历史做相似度去重
-- 不用固定模板轮换 —— 必须走免费 LLM 生成
+- 与仓库内 `x-posts.jsonl` 历史做相似度去重
+- 链接必须指向单品详情页 https://forerui.com/products/{小写卡号}，禁止集合页/首页
 - 禁用词：治愈/疗愈/治疗/保证/有效率/算命/包治（支付平台合规）
 - 不做真人身份的高风险互动（争议回复、私信成交）——那部分留给真人
+- 草稿不自动发布；任何平台发帖都需人工审核后执行
 
 用法
 ----
@@ -98,7 +99,7 @@ PILLARS = [
             "讲一个具体的人和一个具体场景的真实感小故事（用欧美名字+城市，如 Maya/Chicago、Daniel/London、Sophie/Toronto）："
             "深夜/清晨/搬家/想家这类安静时刻，一枚四字福文如何被贴在某处、成为一份贴身的心意寄托。"
             "语气像转述别人的信，克制不煽情，绝不承诺灵验或结果。"
-            "结尾用一句钩子引导读下一则故事或请一枚自己的福文，链接用 https://forerui.com/collections/blind-box"
+            "结尾用一句钩子引导读下一则故事或请一枚自己的福文，链接用上下文给出的 product_url（单品详情页）"
         ),
     },
 ]
@@ -111,7 +112,7 @@ SYSTEM_PROMPT = """你是 FORÊ（福尘）品牌的 X（Twitter）内容写手�
 1. 单条帖子（英文部分）必须 ≤ 280 字符。你会同时给出中文版和英文版，两个都要短。
 2. **绝对禁止**这些词：治愈、疗愈、治疗、保证、有效率、包治、算命、风水改运、cure、heal、guarantee、therapeutic。
 3. 功效只能写成「精神寄托 / 心境 / 心绪 / 符意 / 温养 / 陪伴」这类主观语汇。
-4. 链接会压低 X 曝光：只有 card-drop 与 story-serial 支柱可以在末尾放链接；其余支柱纯文字，不放链接。默认链接 https://forerui.com/collections/blind-box；连载故事同样用 https://forerui.com/collections/blind-box。严禁使用 blessing.forerui.com（已失效）和 /?src=x（首页，灌不到转化页）。
+4. 链接会压低 X 曝光：只有 card-drop 与 story-serial 支柱可以在末尾放链接；其余支柱纯文字，不放链接。唯一可用链接是上下文给出的 product_url（单品详情页）；严禁使用 /collections/blind-box、blessing.forerui.com（已失效）和 /?src=x（首页，灌不到转化页）。
 4b. 英文正文里自然出现一次 FORÊ（不要写成 FORE / Foret）；品牌名放正文，不要当话题标签。
 5. 不要用"亲们""家人们""绝绝子"这类电商腔。
 6. 不要堆砌 emoji，最多 1 个。
@@ -126,7 +127,7 @@ JSON 结构：
 - zh 与 en 都要短。en 严格 ≤ 280 字符（含空格与链接）。
 - tags 恰好 3 个，只能从这几个英文可发现标签里选：Mindfulness / Meditation / SlowLiving / Buddhism / Calm / Journaling / Ritual / ChineseCulture / InnerPeace / Stillness / Gratitude / MindfulLiving。严禁使用中文标签、严禁自造标签——中文标签没有任何搜索量，等于零曝光。
 - reply_hooks 恰好 2 个开放式问题。
-- 链接：默认 https://forerui.com/collections/blind-box；「连载故事」支柱也用 https://forerui.com/collections/blind-box（不要写首页，不要写 blessing.forerui.com）
+- 链接：必须使用上下文给出的 product_url（单品详情页）；不要写 /collections/blind-box、首页或 blessing.forerui.com
 """
 
 
@@ -277,9 +278,11 @@ def template_post(cards: list, pillar: dict, rng: random.Random) -> dict:
     card = rng.choice(cards) if cards else {
         "chinese": "福星高照",
         "english": "Blessings of the Auspicious Star",
+        "code": "Y01",
         "story": {"zh": "有些好运不用等，它只是需要你带着它走一段路。"},
     }
-    link = "https://forerui.com/collections/blind-box"
+    code = (card.get("code") or "").lower()
+    link = f"https://forerui.com/products/{code}" if code else "https://forerui.com/products"
     zh = f"{card['chinese']} —— {card.get('story', {}).get('zh', '')[:40]}…\n{link}"
     en = f"{card['english']}.\n\n{card.get('story', {}).get('en', '')[:150]}\n\n{link}"
     return {
@@ -555,6 +558,8 @@ def main() -> int:
 
     pillar = PILLARS[seed % len(PILLARS)]
     card = rng.choice(cards) if cards else None
+    code = (card or {}).get("code", "")
+    product_url = f"https://forerui.com/products/{code.lower()}" if code else "https://forerui.com/products"
 
     parts = []
     parts.append(f"【内容支柱】{pillar['label']} — {pillar['hint']}")
@@ -563,6 +568,7 @@ def main() -> int:
             f"【今日可用符文】{card.get('chinese', '')} / {card.get('english', '')}\n"
             f"  现有故事（可意译改写，不要照抄）：{card.get('story', {}).get('zh', '')[:80]}"
         )
+    parts.append(f"【product_url】{product_url}（唯一可用链接；不要使用集合页或首页）")
     if history:
         recent = "、".join(h.get("en", "")[:40] for h in history[-5:])
         parts.append(f"【最近发过（严禁重复）】{recent}")
@@ -627,7 +633,14 @@ def main() -> int:
         good += [t for t in DISCOVER_TAGS if t not in good][: 3 - len(good)]
     post["tags"] = good[:3]
 
-    # —— 分销招募注入（2026-12-09）：seed%6==2 恰好命中 UTC 20:00 档，每天 1 帖。
+    # 统一链接为单品详情页：模型常把集合页写回草稿，这里强制纠正
+    for key in ("en", "zh"):
+        if post.get(key):
+            post[key] = post[key].replace("https://forerui.com/collections/blind-box", product_url)
+    post["product_url"] = product_url
+
+    # —— 分销招募注入（2026-12-09）：只在显式 --buffer 的旧自动排程模式启用；
+    # 定期草稿工作流不注入招募帖，保证每期只推一枚具体福文。
     # 4 条变体按 (seed//6)%4 轮换，避免 Buffer 判重；招募帖的终极目的是把
     # 分销者引进来——他们的流量才是增量，自家 0 粉账号只是入口。
     RECRUIT_POOL = [
@@ -652,7 +665,7 @@ def main() -> int:
             "tags": ["AIagents", "Automation", "SideHustle"],
         },
     ]
-    if seed % 6 == 2:
+    if args.buffer and seed % 6 == 2:
         r = dict(RECRUIT_POOL[(seed // 6) % len(RECRUIT_POOL)])
         r["en"] = clip_en(r["en"])
         r["pillar"] = "recruit"
@@ -694,6 +707,7 @@ def main() -> int:
         "date": post["date"],
         "pillar": post.get("pillar"),
         "card": post.get("card"),
+        "product_url": post.get("product_url", ""),
         "en": post.get("en", ""),
         "zh": post.get("zh", ""),
         "length_en": post["length_en"],

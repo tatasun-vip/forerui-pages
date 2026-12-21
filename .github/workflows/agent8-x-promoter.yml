@@ -1,15 +1,12 @@
-name: "Agent 8 · X 推广官 (X Promoter)"
+name: "Agent 8 · Weekly Promo Draft (US)"
+
+# 美国市场定期推广：每周只生成 1 条待审核草稿。
+# 不接 Buffer / TikTok / Instagram，不自动发帖，不群发，不投放。
 
 on:
   schedule:
-    # 美东活跃时段：UTC 13/15/17/20/22 = ET 9am/11am/1pm/4pm/6pm
-    # 0 粉丝账号只能靠标签搜索流 + 图片 + 高峰时段拿自然曝光：
-    # 每帖曝光只有个位数，唯一可控的是「发帖次数 × 单帖曝光」，所以白天加密到 5 档。
-    - cron: "0 13 * * *"
-    - cron: "0 15 * * *"
-    - cron: "0 17 * * *"
-    - cron: "0 20 * * *"
-    - cron: "0 22 * * *"
+    # UTC 14:00 周三 = 美东 10:00 周三，避开深夜，给人工审核留白天窗口
+    - cron: "0 14 * * 3"
   workflow_dispatch:
     inputs:
       seed:
@@ -21,97 +18,122 @@ permissions:
   contents: write
   issues: write
 
+concurrency:
+  group: fore-weekly-promo-draft
+  cancel-in-progress: false
+
 jobs:
-  x-post:
+  promo-draft:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
-      - name: 生成 X 帖子（免费 LLM + 长度校验 + 去重）
+      - name: 生成美国市场推广草稿（仅草稿，不发布）
         id: gen
-        env:
-          BUFFER_ACCESS_TOKEN: ${{ secrets.BUFFER_ACCESS_TOKEN }}
-          X_SCHEDULED_AT: ${{ secrets.X_SCHEDULED_AT }}
         run: |
-          set -u
-          # 每次运行都排到 10 分钟后，避免两次运行撞同一个 dueAt 被 Buffer 判重复
-          export X_SCHEDULED_AT="$(date -u -d '+10 minutes' +'%Y-%m-%dT%H:%M')"
+          set -eu
           ARGS=""
           if [ -n "${{ inputs.seed }}" ]; then ARGS="--seed ${{ inputs.seed }}"; fi
-          BUFFERED="false"
-          if [ -n "${BUFFER_ACCESS_TOKEN:-}" ]; then
-            python3 .github/scripts/x_post.py --out /tmp/post.json --buffer $ARGS
-            if python3 -c "import json;d=json.load(open('/tmp/post.json'));print(d.get('buffer',{}).get('ok'))" 2>/dev/null | grep -q True; then
-              BUFFERED="true"
-            fi
-          else
-            python3 .github/scripts/x_post.py --out /tmp/post.json $ARGS
-          fi
-          echo "buffered=$BUFFERED" >> "$GITHUB_OUTPUT"
-          echo "### 今日 X 帖子（Buffer 已排程：$BUFFERED）" >> "$GITHUB_STEP_SUMMARY"
-          echo '```json' >> "$GITHUB_STEP_SUMMARY"
-          cat /tmp/post.json >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python3 .github/scripts/x_post.py --out /tmp/post.json $ARGS
+          echo "### 本周推广草稿（未发布）" >> "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open('/tmp/post.json'))
+          print(f"- Product page: {d.get('product_url', 'https://forerui.com/products')}")
+          print(f"- Content pillar: {d.get('pillar', '—')}")
+          print(f"- English length: {d.get('length_en', 0)}/280")
+          print("- Status: DRAFT ONLY — no Buffer / no auto-post")
+          print()
+          print('```text')
+          print(d.get('en', ''))
+          print('```')
+          PY
 
-      - name: 归档帖子并提交
+      - name: 归档草稿并提交
         run: |
           DATE=$(date -u +'%Y-%m-%d')
           mkdir -p x-posts
-          cp /tmp/post.json "x-posts/${DATE}-$(date -u +%H).json"
-          bash .github/scripts/safe_push.sh "feat(x): X 帖子 $(date -u +%Y-%m-%d) [skip ci]"
+          cp /tmp/post.json "x-posts/${DATE}-weekly.json"
+          bash .github/scripts/safe_push.sh "feat(promo): weekly US draft $(date -u +%Y-%m-%d) [skip ci]"
 
-      - name: 开 X 内容草稿 Issue
+      - name: 开审核 Issue（不发布）
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
             const post = JSON.parse(fs.readFileSync('/tmp/post.json', 'utf8'));
             const date = new Date().toISOString().slice(0, 10);
-            const buffered = '${{ steps.gen.outputs.buffered }}' === 'true';
-            const title = `[X] ${date} 帖子草稿${buffered ? ' · 已排程' : ' · 待发布'}`;
+            const title = `[Promo Draft] ${date} — 待人工审核`;
+            const publishable = post.en || '';
+            const reference = post.zh || '';
             const tags = (post.tags || []).map(t => '#' + t).join(' ');
             const hooks = (post.reply_hooks || []).map(h => '- ' + h).join('\n');
             const lines = [
-              '## 🐦 今日 X 帖子',
+              '## 美国市场定期推广草稿',
               '',
-              buffered
-                ? '> **已通过 Buffer 排程**，可到 Buffer 撤回或改。'
-                : '> **未配置 Buffer 凭证，尚未发布** —— 复制下方内容手动发即可。',
+              '> **未发布。** 本 Issue 只是待审核草稿；任何平台发帖都需人工确认后执行。',
               '',
-              `### English（${post.length_en} / 280 字符）`,
+              '- Target market: United States',
+              '- Currency / price: USD $49.99',
+              `- Product page: ${post.product_url || 'https://forerui.com/products'}`,
+              `- Content pillar: \`${post.pillar || '—'}\``,
+              `- Seal: ${post.card || '—'}`,
+              '',
+              `### Publishable English draft (${post.length_en || publishable.length}/280)`,
               '```',
-              post.en,
+              publishable,
               '```',
               '',
-              '### 中文版',
+              '### 中文版（仅内部参考，不对外发布）',
               '```',
-              post.zh,
+              reference,
               '```',
               '',
-              '### 话题标签',
+              '### Hashtags',
               tags,
               '',
-              '### 可回复的真人钩子（真人身份互动仍需你本人）',
+              '### Reply hooks（真人自然接话，不代发）',
               hooks,
               '',
-              '### 元信息',
-              `- 内容支柱：\`${post.pillar}\``,
-              `- 关联符文：${post.card || '—'}`,
-              `- Buffer 状态：${buffered ? '已排程' : '未发布'}`,
+              '### 发布前检查',
+              '- [ ] 单品页可打开，价格显示 $49.99（USD）',
+              '- [ ] 英文 ≤280 字符，无 cure / heal / guarantee 等禁用词',
+              '- [ ] 不承诺效果，不虚构评价或成交',
+              '- [ ] 仅在美国市场渠道发布；不投放、不群发、不自动排程',
+              '- [ ] 人工审核后发布，并把最终帖子 URL 回帖到本 Issue',
               '',
-              `<!-- agent8:${date}:${post.pillar} -->`,
+              `<!-- agent8:${date}:${post.pillar || 'draft'} -->`
             ];
             const body = lines.join('\n');
 
             const { data: issues } = await github.rest.issues.listForRepo({
-              owner: context.repo.owner, repo: context.repo.repo,
-              state: 'open', labels: 'x-content', per_page: 30
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'x-content',
+              per_page: 30
             });
-            const dup = issues.find(i => i.body && i.body.includes(`agent8:${date}:${post.pillar}`));
-            if (dup) { console.log('今日草稿已存在，跳过'); return; }
+            const dup = issues.find(i => i.body && i.body.includes(`agent8:${date}:${post.pillar || 'draft'}`));
+            if (dup) {
+              console.log('本周草稿已存在，跳过');
+              return;
+            }
+            for (const it of issues) {
+              if ((it.title || '').startsWith('[Promo Draft]')) {
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: it.number,
+                  state: 'closed'
+                });
+              }
+            }
             await github.rest.issues.create({
-              owner: context.repo.owner, repo: context.repo.repo,
-              title, body, labels: ['x-content']
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body,
+              labels: ['x-content']
             });
-            console.log('已创建 X 草稿 Issue: ' + title);
+            console.log('已创建待审核草稿 Issue: ' + title);
