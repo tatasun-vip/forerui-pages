@@ -7,6 +7,7 @@
   <url><loc>https://blessing.forerui.com/daily/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://blessing.forerui.com/seal/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://blessing.forerui.com/printable/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://blessing.forerui.com/new-year/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://blessing.forerui.com/guide/blessing-characters/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://blessing.forerui.com/guide/wedding-blessings/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://blessing.forerui.com/guide/upside-down-fu/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
