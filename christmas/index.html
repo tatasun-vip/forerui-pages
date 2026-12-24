@@ -232,5 +232,16 @@
     <p class="disc">Seals are cultural artifacts and works of art, not fortune-telling. Each is a wish kept as a reminder — not a prediction of your future, and not a promise of any outcome. 福文是文化艺术品，是一份祝愿，不是算命，也不是对未来的预言。</p>
   </div>
 </footer>
+<script>
+(function () {
+  var ref = new URLSearchParams(window.location.search).get('ref');
+  if (!ref || !/^[A-Za-z0-9_-]{3,32}$/.test(ref)) return;
+  document.querySelectorAll('a[href^="https://forerui.com/products/"]').forEach(function (a) {
+    var u = new URL(a.href);
+    if (!u.searchParams.has('ref')) u.searchParams.set('ref', ref);
+    a.href = u.toString();
+  });
+})();
+</script>
 </body>
 </html>
